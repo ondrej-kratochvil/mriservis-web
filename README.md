@@ -4,6 +4,8 @@ Web firmy MRI Servis - průmyslová automatizace s.r.o. (mriservis.cz) a předst
 
 Náhled: https://ondrej-kratochvil.github.io/mriservis-web/
 
+Stav projektu, co chybí a jak navázat: [STAV.md](STAV.md).
+
 ## Jak je web postavený
 
 Čisté PHP bez frameworku. Společné části (hlavička stránky se SEO, menu, patička) jsou v `inc/layout.php`,
