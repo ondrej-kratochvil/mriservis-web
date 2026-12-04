@@ -67,6 +67,9 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
 .fajfka{display:none;position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--oranz);color:var(--tmava);font-weight:800;align-items:center;justify-content:center;font-size:19px;z-index:1}
 .vybrano .fajfka{display:flex}
 .bez-obr .fajfka{left:auto;right:12px;top:12px}
+.nevim{margin-top:16px;background:var(--bila);border:2px dashed var(--linka);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;color:var(--sedy);cursor:pointer}
+.nevim:hover{border-color:var(--oranz);color:var(--text)}
+.nevim.vybrano{border:2px solid var(--oranz);color:var(--text);font-weight:600}
 .poznamka{margin-top:20px}
 .poznamka summary{cursor:pointer;color:var(--oranz-tm);font-weight:600}
 .poznamka textarea{width:100%;min-height:90px;margin-top:10px;padding:12px 14px;border:2px solid var(--linka);border-radius:12px;font:inherit;background:var(--bila)}
@@ -94,7 +97,9 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
   .ulozeno{font-size:12px}
   .tl{padding:8px 14px;font-size:14px}
   main{padding:84px 16px 32px}
-  .shrnuti .radek{grid-template-columns:1fr auto}
+  .shrnuti .radek{grid-template-columns:1fr auto;row-gap:4px}
+  .shrnuti .otazka{grid-column:1 / -1}
+  .tl-velke{font-size:17px;padding:13px 28px;width:100%}
 }
 </style>
 </head>
@@ -138,8 +143,9 @@ var KROKY = [
         '<li>Možnost, kterou doporučujeme, má štítek <span class="doporuceno">Doporučujeme</span>. U některých je i odhad náročnosti v hodinách.</li>' +
         '<li>Tlačítko <b>Zvětšit</b> na obrázku ukáže náhled webu, odkaz pod ním otevře celou stránku.</li>' +
         '<li>Chcete-li něco doplnit, klikněte na <b>Chci něco dopsat</b> pod možnostmi. Když možnost poznámku vyžaduje (třeba jméno), otevře se sama.</li>' +
+        '<li>Když si nejste jistí, klikněte na <b>Nevím, probereme spolu</b> pod možnostmi. Otázku pak probereme osobně.</li>' +
         '<li>Tlačítky <b>Zpět</b> a <b>Dál</b> nahoře se můžete vracet. Na konci uvidíte shrnutí a odpovědi odešlete.</li></ul>' +
-        '<p>Odpovědi se ukládají průběžně, takže můžete kdykoli přestat a příště pokračovat.</p>'},
+        '<p>Každá odpověď se uloží hned po kliknutí, takže můžete kdykoli přestat. Rozpracovaný průvodce si ale pamatuje jen tento prohlížeč: pokračujte prosím na stejném počítači nebo telefonu.</p>'},
   {id:'kdo', sekce:'Úvod', nadpis:'Kdo průvodce vyplňuje?',
    moznosti:[
      {h:'Marek Drgáč'},
@@ -148,18 +154,19 @@ var KROKY = [
 
   {typ:'info', sekce:'Web', nadpis:'Nový web MRI Servis',
    html:'<p>Cílem je spustit nový web do Vánoc. Návrh už existuje ve třech variantách, teď potřebujeme rozhodnout, kterou dokončíme a co na ní bude.</p>' +
-        '<p>Web za nás programuje umělá inteligence, platí se jen náš čas: komunikace, kontrola výsledku a spuštění. <b>Odhad pro web je 2 až 10 hodin</b>, fakturováno v rámci MRI Pro. U možností uvádíme, kolik hodin přidají k základu, průběžný součet vidíte nahoře.</p>'},
+        '<p>Web za nás programuje umělá inteligence, platí se jen náš čas: komunikace, kontrola výsledku a spuštění. <b>Odhad pro web je 2 až 10 hodin</b>, fakturováno v rámci MRI Pro. U možností uvádíme, kolik hodin přidají k základu, průběžný součet vidíte nahoře.</p>' +
+        '<p>Odhady jsou v hodinách naší práce, stejně jako u ostatních požadavků na MRI Pro.</p>'},
   {id:'varianta', sekce:'Web', nadpis:'Kterou variantu webu dokončíme?',
    uvod:'Kliknutím na „Zvětšit“ uvidíte náhled, odkaz pod ním otevře celou stránku.',
    moznosti:[
      {h:'Současná', p:'Světlá, dvě stránky (MRI Servis a MRI Pro). Odpovídá dohodě z 20. 11.', img:'img/soucasna.webp', url:'', cena:'v základu'},
      {h:'Varianta B', p:'Služby rozdělené po oblastech, samostatná stránka Služby, víc výzev k poptávce.', img:'img/varianta-b.webp', url:'varianta/', cena:'+2 až 4 h'},
-     {h:'Varianta C', p:'Současná doplněná o časté dotazy, servisní telefon a animaci.', img:'img/varianta-c.webp', url:'varianta-c/', cena:'+0,5 až 1 h'},
-     {h:'Současná + časté dotazy z C', p:'Současná varianta, kterou Marek vybral jako hlavní, doplněná o sekci Časté dotazy z varianty C. Odpovědi na dotazy předem ušetří telefonáty.', img:'img/c-dotazy.webp', url:'varianta-c/#dotazy', cena:'+0,5 h', dop:true}]},
+     {h:'Varianta C', p:'Současná a navíc tři věci: sekce Časté dotazy, zvýrazněný servisní telefon a animace v úvodu.', img:'img/varianta-c.webp', url:'varianta-c/', cena:'+0,5 až 1 h'},
+     {h:'Současná + časté dotazy z C', p:'Současná varianta (Marek ji vybral jako hlavní) a z varianty C jen sekce Časté dotazy, bez telefonu a animace. Odpovědi na dotazy předem ušetří telefonáty.', img:'img/c-dotazy.webp', url:'varianta-c/#dotazy', cena:'+0,5 h', dop:true}]},
   {id:'administrace', sekce:'Web', nadpis:'Chcete si web upravovat sami?',
    moznosti:[
-     {h:'Ne, změny pošleme e-mailem', p:'Web bez administrace je bezpečnější a nepotřebuje aktualizace. Změny zapracujeme obvykle do hodiny.', cena:'v základu', dop:true},
-     {h:'Ano, chceme administraci', p:'Texty a fotky si budete měnit sami. Potom je potřeba průběžná údržba systému.', cena:'+15 až 25 h a údržba'}]},
+     {h:'Ne, změny pošleme e-mailem', p:'Napíšete nám, co změnit, a obvykle to do hodiny uděláme. Web pak nepotřebuje žádné aktualizace a je bezpečnější.', cena:'v základu', dop:true},
+     {h:'Ano, chceme si ho upravovat', p:'Texty a fotky si budete měnit sami po přihlášení na webu. Web pak potřebuje pravidelné aktualizace, které stojí další hodiny.', cena:'+15 až 25 h a údržba'}]},
   {id:'stranky', sekce:'Web', nadpis:'Jaké stránky web bude mít?',
    moznosti:[
      {h:'MRI Servis, MRI Pro a Kariéra', p:'Jak jsme se domluvili 20. 11.', img:'img/soucasna.webp', url:'', cena:'v základu', dop:true},
@@ -184,10 +191,11 @@ var KROKY = [
      {h:'Čeština a slovenština', p:'Slovenští zákazníci najdou web ve svém jazyce.', cena:'+1 až 2 h', dop:true},
      {h:'Čeština a angličtina', p:'Pro zahraniční zákazníky a výrobce strojů.', cena:'+1 až 2 h'},
      {h:'Čeština, slovenština i angličtina', cena:'+2 až 3 h'}]},
-  {id:'hosting', sekce:'Web', nadpis:'Kde bude web běžet?',
+  {id:'hosting', sekce:'Web', nadpis:'Kde bude web uložený?',
+   uvod:'Web musí být uložený na počítači, který je pořád připojený k internetu. Teď je u firmy Forpsi.',
    moznosti:[
-     {h:'Na serveru MRI Pro', p:'Server spravujeme sami, takže máme mnohem širší možnosti (formuláře, napojení na MRI Pro, měření návštěvnosti bez cizích služeb) a změny nasadíme hned. Bez měsíčního poplatku.', cena:'+1 až 2 h (přesun)', dop:true},
-     {h:'Zůstat u Forpsi', p:'Webhosting za zhruba 80 Kč měsíčně s omezenými možnostmi. Změny nahráváme přes přístup k Forpsi.', cena:'v základu'}]},
+     {h:'U nás, vedle aplikace MRI Pro', p:'Na stejném počítači jako aplikace MRI Pro, který spravujeme sami. Změny uděláme hned, půjde přidat formuláře nebo napojení na MRI Pro a ušetříte poplatek u Forpsi.', cena:'+1 až 2 h (přesun)', dop:true},
+     {h:'Nechat u Forpsi', p:'Dál platíte zhruba 80 Kč měsíčně. Možnosti jsou omezené a každou změnu nahráváme přes přístupy k Forpsi.', cena:'v základu'}]},
   {id:'navstevnost', sekce:'Web', nadpis:'Chcete vidět, kolik lidí web navštíví?',
    moznosti:[
      {h:'Ano, měřit návštěvnost', p:'Uvidíte počet návštěv a odkud lidé přišli. Na webu kvůli tomu přibude lišta se souhlasem s cookies.', cena:'+1 h', dop:true},
@@ -197,7 +205,7 @@ var KROKY = [
    moznosti:[
      {h:'Ponechat s označením „připravujeme“', p:'Zákazník uvidí, kam se aplikace vyvíjí, a nebude čekat, že to umí už teď.', img:'img/mri-pro-funkce.webp', url:'mri-pro/#funkce', cena:'v základu', dop:true},
      {h:'Úplně je vypustit', p:'Na webu bude jen to, co aplikace umí dnes. Doplníme je, až budou hotové.', cena:'v základu'},
-     {h:'Nechat, jak to je', p:'Počítáme s tím, že funkce budou hotové do spuštění webu.', cena:'v základu'}]},
+     {h:'Nechat bez označení', p:'Pozor: web bude tvrdit, že aplikace funkce umí. Má smysl jen tehdy, když budou hotové do spuštění webu.', cena:'v základu'}]},
   {id:'podklady_kdo', sekce:'Web', nadpis:'Kdo nám pošle podklady?',
    uvod:'Abychom stihli spuštění do Vánoc, potřebujeme podklady (opravy textů, fotky, kontakty) najednou od jednoho člověka, nejpozději v pátek 11. 12.',
    moznosti:[
@@ -253,14 +261,21 @@ function ulozDoCloudu(hotovo) {
   });
   var kdo = stav.odpovedi.kdo || {};
   data.kdo = (kdo.volba || '') + (kdo.poznamka ? ' (' + kdo.poznamka + ')' : '');
-  return fetch(ULOZIT_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
-    .then(function () { el('ulozeno').textContent = 'Uloženo ✓'; })
-    .catch(function () { el('ulozeno').textContent = 'Neuloženo, zkusím znovu'; });
+  /* Skript vrací {ok:true}; „Uloženo“ ukážeme jen po skutečném potvrzení. */
+  return fetch(ULOZIT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
+    .then(function (r) { return r.json(); })
+    .then(function (v) { if (!v || !v.ok) throw new Error('neulozeno'); el('ulozeno').textContent = 'Uloženo ✓'; return true; })
+    .catch(function () {
+      el('ulozeno').textContent = 'Neuloženo, zkusím znovu';
+      if (!hotovo) { clearTimeout(casovac); casovac = setTimeout(function () { ulozDoCloudu(false); }, 8000); }
+      return false;
+    });
 }
 function ulozPozdeji() { clearTimeout(casovac); casovac = setTimeout(function () { ulozDoCloudu(false); }, 1200); }
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
+var NEVIM = 'Nevím, probereme spolu';
 var ZAKLAD = [2, 10];
 function hodiny(cena) {
   if (!cena) return null;
@@ -289,7 +304,7 @@ var posledniOdhad = '';
 function ukazOdhad() {
   var box = el('odhad');
   var webInfo = KROKY.indexOf(KROKY.filter(function (k) { return k.sekce === 'Web'; })[0]);
-  box.hidden = stav.krok < webInfo || stav.krok > KROKY.length;
+  box.hidden = !(stav.krok < KROKY.length && KROKY[stav.krok].sekce === 'Web');
   var t = soucetWebu();
   if (t !== posledniOdhad && posledniOdhad && !box.hidden) { box.classList.remove('zmena'); void box.offsetWidth; box.classList.add('zmena'); }
   posledniOdhad = t;
@@ -328,7 +343,7 @@ function vykresli() {
     var maObr = q.moznosti.some(function (m) { return m.img; });
     var maCenu = q.moznosti.some(function (m) { return m.cena; });
     var radku = 3 + (maObr ? 1 : 0) + (maCenu ? 1 : 0);
-    var h = '<span class="stitek">' + esc(sekce(q.sekce)) + '</span><h1>' + esc(q.nadpis) + '</h1>';
+    var h = '<span class="stitek">' + popisKroku(k).replace(/<[^>]+>/g, '') + '</span><h1>' + esc(q.nadpis) + '</h1>';
     h += q.uvod ? '<p class="uvod">' + esc(q.uvod) + '</p>' : '<div style="height:14px"></div>';
     h += '<div class="moznosti" role="radiogroup" aria-label="' + esc(q.nadpis) + '">';
     q.moznosti.forEach(function (m, i) {
@@ -343,6 +358,8 @@ function vykresli() {
       h += '</div>';
     });
     h += '</div>';
+    var nevimJde = q.id !== 'kdo' && !q.moznosti.some(function (m) { return m.h.indexOf('Nevím') === 0; });
+    if (nevimJde) h += '<button type="button" class="nevim' + (o.volba === NEVIM ? ' vybrano' : '') + '" id="nevim">' + (o.volba === NEVIM ? '✓ ' : '') + NEVIM + '</button>';
     var zvolena = q.moznosti.filter(function (m) { return m.h === o.volba; })[0];
     var vyzva = zvolena && zvolena.pozn;
     h += '<details class="poznamka' + (vyzva ? ' vyzva' : '') + '" id="pozn-box"' + (o.poznamka || vyzva ? ' open' : '') + '><summary>' + (vyzva ? esc(vyzva) : 'Chci něco dopsat (nepovinné)') + '</summary><textarea id="pozn" placeholder="Poznámka k této otázce">' + esc(o.poznamka || '') + '</textarea>' + (vyzva ? '<p class="napoveda">Až to napíšete, pokračujte tlačítkem Dál nahoře.</p>' : '') + '</details>';
@@ -357,6 +374,7 @@ function vykresli() {
         stav.odpovedi[q.id].volba = m.h;
         box.querySelectorAll('.moznost').forEach(function (x) { x.classList.remove('vybrano'); x.setAttribute('aria-checked', 'false'); });
         c.classList.add('vybrano'); c.setAttribute('aria-checked', 'true');
+        if (el('nevim')) { el('nevim').classList.remove('vybrano'); el('nevim').textContent = NEVIM; }
         el('dal').disabled = false;
         ukazOdhad();
         ulozDoCloudu(false);
@@ -374,6 +392,16 @@ function vykresli() {
       c.addEventListener('click', vyber);
       c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vyber(ev); } });
     });
+    if (nevimJde) el('nevim').addEventListener('click', function () {
+      stav.odpovedi[q.id] = stav.odpovedi[q.id] || {};
+      stav.odpovedi[q.id].volba = NEVIM;
+      box.querySelectorAll('.moznost').forEach(function (x) { x.classList.remove('vybrano'); x.setAttribute('aria-checked', 'false'); });
+      el('nevim').classList.add('vybrano'); el('nevim').textContent = '✓ ' + NEVIM;
+      el('dal').disabled = false;
+      ukazOdhad();
+      ulozDoCloudu(false);
+      setTimeout(function () { jdi(1); }, 450);
+    });
     box.querySelectorAll('[data-zvetsit]').forEach(function (b) {
       b.addEventListener('click', function (ev) { ev.stopPropagation(); otevriNahled(q.moznosti[+b.dataset.zvetsit]); });
     });
@@ -383,7 +411,7 @@ function vykresli() {
       ulozPozdeji();
     });
   } else if (k === KROKY.length) {
-    var h2 = '<span class="stitek">Hotovo, ještě kontrola</span><h1>Shrnutí odpovědí</h1><p class="uvod">Když něco chcete změnit, klikněte na „Změnit“. Pak odpovědi odešlete tlačítkem nahoře.</p>';
+    var h2 = '<span class="stitek">Hotovo, ještě kontrola</span><h1>Shrnutí odpovědí</h1><p class="uvod">Když něco chcete změnit, klikněte na „Změnit“. Pak odpovědi odešlete tlačítkem dole.</p>';
     var chybi = 0;
     SEKCE.forEach(function (s) {
       var qs = OTAZKY.filter(function (q) { return q.sekce === s; });
@@ -397,13 +425,13 @@ function vykresli() {
       if (s === 'Web') h2 += '<div class="soucet">' + soucetWebu() + ' (základ 2 až 10 h a vybrané možnosti, fakturováno v rámci MRI Pro)</div>';
       h2 += '</div>';
     });
-    if (chybi) h2 += '<p class="uvod">Bez odpovědi: ' + chybi + '. Odeslat jde i tak, k těm otázkám se vrátíme.</p>';
+    if (chybi) h2 += '<p class="uvod">' + (chybi === 1 ? 'Jedna otázka zůstala' : chybi + (chybi < 5 ? ' otázky zůstaly' : ' otázek zůstalo')) + ' bez odpovědi. Odeslat jde i tak, probereme je spolu.</p>';
     h2 += '<button class="tl tl-hlavni tl-velke" id="odeslat" type="button">Odeslat odpovědi</button>';
     box.innerHTML = h2;
     el('odeslat').addEventListener('click', function () { jdi(1); });
     box.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { stav.krok = +b.dataset.k; ulozLokalne(); vykresli(); }); });
     el('krok').innerHTML = '<b>Shrnutí</b>';
-    el('dal').textContent = 'Odeslat odpovědi';
+    el('dal').textContent = 'Odeslat';
     el('dal').disabled = false;
   } else {
     box.innerHTML = '<span class="stitek">Odesláno</span><h1 class="velke">Děkujeme!</h1><p class="uvod">Odpovědi máme. Ozveme se s dalším postupem. Kdybyste chtěli něco změnit, můžete se v průvodci vrátit.</p><button class="tl tl-zpet" type="button" id="znovu">Zpět ke shrnutí</button>';
@@ -419,7 +447,12 @@ function jdi(smer) {
   if (stav.krok === KROKY.length && smer > 0) {
     el('dal').disabled = true;
     if (el('odeslat')) { el('odeslat').disabled = true; el('odeslat').textContent = 'Odesílám…'; }
-    ulozDoCloudu(true).then(function () { stav.krok = cil; ulozLokalne(); vykresli(); });
+    ulozDoCloudu(true).then(function (ok) {
+      if (ok) { stav.krok = cil; ulozLokalne(); vykresli(); return; }
+      el('dal').disabled = false;
+      if (el('odeslat')) { el('odeslat').disabled = false; el('odeslat').textContent = 'Odeslat znovu'; }
+      if (!el('chyba-odeslani')) el('odeslat').insertAdjacentHTML('beforebegin', '<p class="uvod" id="chyba-odeslani" style="color:#b3261e">Odpovědi se nepodařilo odeslat. Zkontrolujte připojení k internetu a zkuste to znovu.</p>');
+    });
     return;
   }
   stav.krok = cil; ulozLokalne(); vykresli();
