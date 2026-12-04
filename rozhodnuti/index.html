@@ -23,6 +23,11 @@ button{font:inherit;cursor:pointer}
 .lista .krok b{color:var(--text)}
 .lista .mezera{flex:1}
 .ulozeno{color:var(--sedy);font-size:14px;white-space:nowrap}
+.odhad{font-size:14px;white-space:nowrap;background:var(--pisek);border:1px solid var(--linka);border-radius:999px;padding:6px 12px}
+.odhad b{color:var(--oranz-tm)}
+.odhad.zmena{animation:blik .6s ease}
+@keyframes blik{0%{background:var(--oranz)}100%{background:var(--pisek)}}
+.shrnuti .soucet{padding:12px 18px;border-top:1px solid var(--linka);font-weight:600;background:#fffaf2}
 .tl{border:0;border-radius:999px;padding:9px 20px;font-weight:700;font-size:15px;white-space:nowrap}
 .tl-hlavni{background:var(--oranz);color:var(--tmava)}
 .tl-hlavni:disabled{opacity:.4;cursor:default}
@@ -78,6 +83,7 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
 .lightbox .odkaz{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.14);padding:8px 16px;border-radius:999px;text-decoration:none;font-size:15px}
 .lightbox .zavrit{position:absolute;top:16px;right:18px;background:none;border:0;color:#fff;font-size:34px;line-height:1}
 @media (max-width:900px){.lista .krok{display:none}.tl-cela{display:none}}
+@media (max-width:640px){.odhad{font-size:12px;padding:4px 8px}.ulozeno{display:none}}
 @media (max-width:640px){
   .lista{padding:0 10px;gap:8px}.lista img{height:28px}
   .ulozeno{font-size:12px}
@@ -92,6 +98,7 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
   <img src="../assets/img/mriservis-logo.svg" alt="MRI Servis">
   <span class="krok" id="krok"></span>
   <span class="mezera"></span>
+  <span class="odhad" id="odhad" hidden title="Základ webu 2 až 10 h plus vybrané možnosti"></span>
   <span class="ulozeno" id="ulozeno" aria-live="polite"></span>
   <button class="tl tl-zpet" id="zpet" type="button">← Zpět</button>
   <button class="tl tl-hlavni" id="dal" type="button">Dál →</button>
@@ -134,7 +141,7 @@ var KROKY = [
 
   {typ:'info', sekce:'Web', nadpis:'Nový web MRI Servis',
    html:'<p>Cílem je spustit nový web do Vánoc. Návrh už existuje ve třech variantách, teď potřebujeme rozhodnout, kterou dokončíme a co na ní bude.</p>' +
-        '<p>Web za nás programuje umělá inteligence, platí se jen náš čas: komunikace, kontrola výsledku a spuštění. <b>Odhad pro web je 2 až 10 hodin</b>, fakturováno v rámci MRI Pro. U možností uvádíme, kolik hodin přidají k základu.</p>'},
+        '<p>Web za nás programuje umělá inteligence, platí se jen náš čas: komunikace, kontrola výsledku a spuštění. <b>Odhad pro web je 2 až 10 hodin</b>, fakturováno v rámci MRI Pro. U možností uvádíme, kolik hodin přidají k základu, průběžný součet vidíte nahoře.</p>'},
   {id:'varianta', sekce:'Web', nadpis:'Kterou variantu webu dokončíme?',
    uvod:'Kliknutím na „Zvětšit“ uvidíte náhled, odkaz pod ním otevře celou stránku.',
    moznosti:[
@@ -247,6 +254,41 @@ function ulozPozdeji() { clearTimeout(casovac); casovac = setTimeout(function ()
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
+var ZAKLAD = [2, 10];
+function hodiny(cena) {
+  if (!cena) return null;
+  if (cena.indexOf('v základu') === 0) return [0, 0];
+  var m = cena.match(/^\+(\d+(?:,\d+)?)(?: až (\d+(?:,\d+)?))? h/);
+  if (!m) return null;
+  var od = parseFloat(m[1].replace(',', '.'));
+  return [od, m[2] ? parseFloat(m[2].replace(',', '.')) : od];
+}
+function cislo(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+function soucetWebu() {
+  var od = ZAKLAD[0], d = ZAKLAD[1], udrzba = false;
+  OTAZKY.forEach(function (q) {
+    if (q.sekce !== 'Web') return;
+    var o = stav.odpovedi[q.id] || {};
+    q.moznosti.forEach(function (m) {
+      if (m.h !== o.volba) return;
+      var h = hodiny(m.cena);
+      if (h) { od += h[0]; d += h[1]; }
+      if (m.cena && m.cena.indexOf('údržba') !== -1) udrzba = true;
+    });
+  });
+  return 'Odhad webu: <b>' + cislo(od) + ' až ' + cislo(d) + ' h</b>' + (udrzba ? ' + údržba' : '');
+}
+var posledniOdhad = '';
+function ukazOdhad() {
+  var box = el('odhad');
+  var webInfo = KROKY.indexOf(KROKY.filter(function (k) { return k.sekce === 'Web'; })[0]);
+  box.hidden = stav.krok < webInfo || stav.krok > KROKY.length;
+  var t = soucetWebu();
+  if (t !== posledniOdhad && posledniOdhad && !box.hidden) { box.classList.remove('zmena'); void box.offsetWidth; box.classList.add('zmena'); }
+  posledniOdhad = t;
+  box.innerHTML = t;
+}
+
 function popisKroku(k) {
   if (k >= KROKY.length) return '';
   var s = KROKY[k].sekce;
@@ -262,6 +304,7 @@ function vykresli() {
   el('zpet').hidden = k === 0 || k === POCET - 1;
   el('dal').hidden = false;
   el('krok').innerHTML = popisKroku(k);
+  ukazOdhad();
   box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
   if (k < KROKY.length && KROKY[k].typ === 'info') {
     var inf = KROKY[k];
@@ -303,6 +346,7 @@ function vykresli() {
         box.querySelectorAll('.moznost').forEach(function (x) { x.classList.remove('vybrano'); x.setAttribute('aria-checked', 'false'); });
         c.classList.add('vybrano'); c.setAttribute('aria-checked', 'true');
         el('dal').disabled = false;
+        ukazOdhad();
         ulozDoCloudu(false);
         var pb = el('pozn-box');
         if (m.pozn) {
@@ -338,6 +382,7 @@ function vykresli() {
         if (!o.volba) chybi++;
         h2 += '<div class="radek"><span class="otazka">' + esc(q.nadpis) + '</span><span class="odpoved' + (o.volba ? '' : ' chybi') + '">' + (o.volba ? esc(o.volba) : 'bez odpovědi') + (o.poznamka ? '<br><em>' + esc(o.poznamka) + '</em>' : '') + '</span><button type="button" data-k="' + KROKY.indexOf(q) + '">Změnit</button></div>';
       });
+      if (s === 'Web') h2 += '<div class="soucet">' + soucetWebu() + ' (základ 2 až 10 h a vybrané možnosti, fakturováno v rámci MRI Pro)</div>';
       h2 += '</div>';
     });
     if (chybi) h2 += '<p class="uvod">Bez odpovědi: ' + chybi + '. Odeslat jde i tak, k těm otázkám se vrátíme.</p>';
