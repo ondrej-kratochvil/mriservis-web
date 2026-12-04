@@ -398,7 +398,9 @@ function vykresli() {
       h2 += '</div>';
     });
     if (chybi) h2 += '<p class="uvod">Bez odpovědi: ' + chybi + '. Odeslat jde i tak, k těm otázkám se vrátíme.</p>';
+    h2 += '<button class="tl tl-hlavni tl-velke" id="odeslat" type="button">Odeslat odpovědi</button>';
     box.innerHTML = h2;
+    el('odeslat').addEventListener('click', function () { jdi(1); });
     box.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { stav.krok = +b.dataset.k; ulozLokalne(); vykresli(); }); });
     el('krok').innerHTML = '<b>Shrnutí</b>';
     el('dal').textContent = 'Odeslat odpovědi';
@@ -416,6 +418,7 @@ function jdi(smer) {
   if (cil < 0 || cil > POCET - 1) return;
   if (stav.krok === KROKY.length && smer > 0) {
     el('dal').disabled = true;
+    if (el('odeslat')) { el('odeslat').disabled = true; el('odeslat').textContent = 'Odesílám…'; }
     ulozDoCloudu(true).then(function () { stav.krok = cil; ulozLokalne(); vykresli(); });
     return;
   }
