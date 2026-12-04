@@ -52,7 +52,9 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
 .moznost .cena{padding:10px 18px 16px;font-size:14px;color:var(--text)}
 .moznost .cena span{display:inline-block;background:var(--pisek);border-radius:8px;padding:3px 9px}
 .doporuceno{display:inline-block;background:var(--oranz);color:var(--tmava);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 10px}
-.zvetsit{position:absolute;top:10px;right:10px;background:rgba(35,31,32,.78);color:#fff;border:0;border-radius:999px;padding:5px 12px;font-size:13px}
+.zvetsit{position:absolute;top:10px;right:10px;background:rgba(35,31,32,.78);color:#fff;border:0;border-radius:999px;padding:5px 12px;font-size:13px;transition:background .15s,color .15s,transform .15s}
+.zvetsit:hover,.zvetsit:focus-visible{background:var(--oranz);color:var(--tmava);transform:scale(1.06)}
+.zvetsit:focus-visible{outline:2px solid var(--tmava);outline-offset:2px}
 .fajfka{display:none;position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--oranz);color:var(--tmava);font-weight:800;align-items:center;justify-content:center;font-size:19px;z-index:1}
 .vybrano .fajfka{display:flex}
 .poznamka{margin-top:20px}
