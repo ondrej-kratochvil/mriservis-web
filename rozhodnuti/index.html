@@ -289,13 +289,17 @@ function ukazOdhad() {
   box.innerHTML = t;
 }
 
+/* Číslo sekce (Úvod se nečísluje): 1. Web, 2. Podepisování dokumentů, … */
+function cisloSekce(s) { var i = SEKCE.filter(function (x) { return x !== 'Úvod'; }).indexOf(s); return i === -1 ? '' : (i + 1) + '. '; }
+function sekce(s) { return cisloSekce(s) + s; }
+
 function popisKroku(k) {
   if (k >= KROKY.length) return '';
   var s = KROKY[k].sekce;
   var vSekci = OTAZKY.filter(function (q) { return q.sekce === s; });
   var q = KROKY[k];
   var poradi = q.typ === 'info' ? 0 : vSekci.indexOf(q) + 1;
-  return '<b>' + esc(s) + '</b>' + (poradi ? ' · otázka ' + poradi + ' z ' + vSekci.length : '');
+  return '<b>' + esc(sekce(s)) + '</b>' + (poradi ? ' · otázka ' + poradi + ' z ' + vSekci.length : '');
 }
 
 function vykresli() {
@@ -308,7 +312,7 @@ function vykresli() {
   box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
   if (k < KROKY.length && KROKY[k].typ === 'info') {
     var inf = KROKY[k];
-    box.innerHTML = '<div class="info"><span class="stitek">' + esc(inf.sekce) + '</span><h1>' + esc(inf.nadpis) + '</h1>' + inf.html + '</div>';
+    box.innerHTML = '<div class="info"><span class="stitek">' + esc(sekce(inf.sekce)) + '</span><h1>' + esc(cisloSekce(inf.sekce) + inf.nadpis) + '</h1>' + inf.html + '</div>';
     el('dal').textContent = k === 0 ? 'Začít →' : 'Dál →';
     el('dal').disabled = false;
   } else if (k < KROKY.length) {
@@ -316,7 +320,7 @@ function vykresli() {
     var maObr = q.moznosti.some(function (m) { return m.img; });
     var maCenu = q.moznosti.some(function (m) { return m.cena; });
     var radku = 3 + (maObr ? 1 : 0) + (maCenu ? 1 : 0);
-    var h = '<span class="stitek">' + esc(q.sekce) + '</span><h1>' + esc(q.nadpis) + '</h1>';
+    var h = '<span class="stitek">' + esc(sekce(q.sekce)) + '</span><h1>' + esc(q.nadpis) + '</h1>';
     h += q.uvod ? '<p class="uvod">' + esc(q.uvod) + '</p>' : '<div style="height:14px"></div>';
     h += '<div class="moznosti" role="radiogroup" aria-label="' + esc(q.nadpis) + '">';
     q.moznosti.forEach(function (m, i) {
@@ -376,7 +380,7 @@ function vykresli() {
     SEKCE.forEach(function (s) {
       var qs = OTAZKY.filter(function (q) { return q.sekce === s; });
       if (!qs.length) return;
-      h2 += '<div class="shrnuti"><h2>' + esc(s) + '</h2>';
+      h2 += '<div class="shrnuti"><h2>' + esc(sekce(s)) + '</h2>';
       qs.forEach(function (q) {
         var o = stav.odpovedi[q.id] || {};
         if (!o.volba) chybi++;
