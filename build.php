@@ -33,7 +33,7 @@ $presmerovani = [
 ];
 
 /** Složky a soubory, které se kopírují beze změny. */
-$kopirovat = ['assets', 'logo-mri-pro', 'logo-mri-servis', 'site.webmanifest', 'favicon.ico'];
+$kopirovat = ['assets', 'rozhodnuti', 'logo-mri-pro', 'logo-mri-servis', 'site.webmanifest', 'favicon.ico'];
 
 function rm_rf(string $path): void
 {
