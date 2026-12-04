@@ -34,7 +34,8 @@ function doPost(e) {
     if (kde === -1) list.appendRow(radek);
     else list.getRange(kde + 2, 1, 1, radek.length).setValues([radek]);
     if (d.hotovo) {
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'MRI Servis odeslal odpovědi z průvodce webem',
+      /* Jméno v předmětu, aby se test nepletl se skutečnou odpovědí MRI Servisu. */
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Průvodce MRI Servis: odpovědi odeslal(a) ' + (String(d.kdo || '').slice(0, 100) || 'neuvedeno'),
         'Odpovědi: https://docs.google.com/spreadsheets/d/' + TABULKA_ID + '/edit');
     }
     return vystup({ok: true});
