@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Nový web MRI Servis: rozhodnutí</title>
+<title>MRI Servis a Sensio: rozhodnutí</title>
 <link rel="icon" href="../favicon.ico">
 <style>
 @font-face{font-family:Outfit;src:url(../assets/fonts/outfit-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02AF,U+1E00-1EFF}
@@ -17,45 +17,55 @@ html,body{margin:0;height:100%}
 body{font-family:Figtree,system-ui,sans-serif;color:var(--text);background:var(--pisek);font-size:17px;line-height:1.5}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.15;margin:0}
 button{font:inherit;cursor:pointer}
-.lista{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--bila);border-bottom:1px solid var(--linka);z-index:5}
-.lista img{height:34px}
-.lista .krok{margin-left:auto;color:var(--sedy);font-size:15px;white-space:nowrap}
-.lista .cela{border:1px solid var(--linka);background:var(--bila);border-radius:999px;padding:6px 14px;font-size:14px}
+.lista{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--bila);border-bottom:1px solid var(--linka);z-index:5}
+.lista img{height:34px;flex:none}
+.lista .krok{color:var(--sedy);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
+.lista .krok b{color:var(--text)}
+.lista .mezera{flex:1}
+.ulozeno{color:var(--sedy);font-size:14px;white-space:nowrap}
+.tl{border:0;border-radius:999px;padding:9px 20px;font-weight:700;font-size:15px;white-space:nowrap}
+.tl-hlavni{background:var(--oranz);color:var(--tmava)}
+.tl-hlavni:disabled{opacity:.4;cursor:default}
+.tl-zpet{background:transparent;color:var(--sedy);border:1px solid var(--linka)}
+.tl-cela{background:var(--bila);color:var(--sedy);border:1px solid var(--linka);font-weight:500;font-size:14px}
+[hidden]{display:none!important}
 .prubeh{position:fixed;top:64px;left:0;height:4px;background:var(--oranz);transition:width .3s;z-index:5}
-main{min-height:100%;padding:96px 24px 110px;display:flex;align-items:center;justify-content:center}
+main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;justify-content:center}
 .obrazovka{width:100%;max-width:1180px;animation:vjezd .35s ease}
 @keyframes vjezd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .stitek{display:inline-block;font-family:Outfit;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--oranz-tm);margin-bottom:10px}
 .obrazovka h1{font-size:clamp(28px,4vw,46px);margin-bottom:12px}
-.uvod{font-size:clamp(17px,1.6vw,20px);color:var(--sedy);max-width:820px;margin:0 0 28px}
-.moznosti{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.moznost{position:relative;text-align:left;background:var(--bila);border:2px solid var(--linka);border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s,box-shadow .15s;color:inherit}
+.uvod{font-size:clamp(17px,1.6vw,20px);color:var(--sedy);max-width:860px;margin:0 0 24px}
+.info p{font-size:clamp(18px,1.8vw,22px);max-width:860px;margin:0 0 16px}
+.info ul{font-size:clamp(17px,1.6vw,20px);max-width:860px;padding-left:1.2em;margin:0 0 20px}
+.info li{margin-bottom:6px}
+.moznosti{display:grid;column-gap:18px;row-gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.moznost{position:relative;text-align:left;background:var(--bila);border:2px solid var(--linka);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:subgrid;row-gap:0;transition:border-color .15s,transform .15s,box-shadow .15s;cursor:pointer}
 .moznost:hover{border-color:var(--oranz);transform:translateY(-2px);box-shadow:0 10px 28px rgba(35,31,32,.10)}
 .moznost:focus-visible{outline:3px solid var(--tmava);outline-offset:2px}
 .moznost.vybrano{border-color:var(--oranz);box-shadow:0 0 0 3px var(--oranz) inset}
 .moznost .nahled{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--pisek);border-bottom:1px solid var(--linka)}
-.moznost .telo{padding:16px 18px 18px}
-.moznost h3{font-size:20px;margin-bottom:6px;padding-right:8px}
-.moznost p{margin:0;color:var(--sedy);font-size:15.5px}
-.doporuceno{display:inline-block;background:var(--oranz);color:var(--tmava);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.moznost .bez-nahledu{display:block}
+.moznost .slot{padding:16px 18px 0;min-height:44px}
+.moznost h3{font-size:20px;padding:0 18px 6px}
+.moznost .popis{margin:0;padding:0 18px;color:var(--sedy);font-size:15.5px}
+.moznost .cena{padding:10px 18px 16px;font-size:14px;color:var(--text)}
+.moznost .cena span{display:inline-block;background:var(--pisek);border-radius:8px;padding:3px 9px}
+.doporuceno{display:inline-block;background:var(--oranz);color:var(--tmava);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 10px}
 .zvetsit{position:absolute;top:10px;right:10px;background:rgba(35,31,32,.78);color:#fff;border:0;border-radius:999px;padding:5px 12px;font-size:13px}
-.fajfka{display:none;position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--oranz);color:var(--tmava);font-weight:800;align-items:center;justify-content:center;font-size:19px}
+.fajfka{display:none;position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--oranz);color:var(--tmava);font-weight:800;align-items:center;justify-content:center;font-size:19px;z-index:1}
 .vybrano .fajfka{display:flex}
-.poznamka{margin-top:22px}
+.poznamka{margin-top:20px}
 .poznamka summary{cursor:pointer;color:var(--oranz-tm);font-weight:600}
 .poznamka textarea{width:100%;min-height:90px;margin-top:10px;padding:12px 14px;border:2px solid var(--linka);border-radius:12px;font:inherit;background:var(--bila)}
 .poznamka textarea:focus{outline:none;border-color:var(--oranz)}
-.ovladani{position:fixed;inset:auto 0 0 0;height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:var(--bila);border-top:1px solid var(--linka);z-index:5}
-.tl{border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:16px}
-.tl-hlavni{background:var(--oranz);color:var(--tmava)}
-.tl-hlavni:disabled{opacity:.4;cursor:default}
-.tl-zpet{background:transparent;color:var(--sedy);border:1px solid var(--linka)}
-.tl-zpet[hidden]{display:inline-block;visibility:hidden}
-.ulozeno{color:var(--sedy);font-size:14px;text-align:center;flex:1}
+.poznamka.vyzva textarea{border-color:var(--oranz)}
+.poznamka .napoveda{color:var(--oranz-tm);font-size:15px;margin:8px 0 0}
 .velke{font-size:clamp(34px,5vw,60px)!important}
-.shrnuti{background:var(--bila);border-radius:18px;border:1px solid var(--linka);overflow:hidden}
-.shrnuti .radek{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:14px;padding:14px 18px;border-top:1px solid var(--linka);align-items:center}
-.shrnuti .radek:first-child{border-top:0}
+.shrnuti{background:var(--bila);border-radius:18px;border:1px solid var(--linka);overflow:hidden;margin-bottom:14px}
+.shrnuti h2{font-size:18px;padding:14px 18px;background:var(--pisek);border-bottom:1px solid var(--linka)}
+.shrnuti .radek{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:14px;padding:12px 18px;border-top:1px solid var(--linka);align-items:center}
+.shrnuti h2 + .radek{border-top:0}
 .shrnuti .otazka{font-weight:600}
 .shrnuti .odpoved{color:var(--sedy)}
 .shrnuti .chybi{color:#b3261e}
@@ -65,13 +75,13 @@ main{min-height:100%;padding:96px 24px 110px;display:flex;align-items:center;jus
 .lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .lightbox .odkaz{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.14);padding:8px 16px;border-radius:999px;text-decoration:none;font-size:15px}
 .lightbox .zavrit{position:absolute;top:16px;right:18px;background:none;border:0;color:#fff;font-size:34px;line-height:1}
+@media (max-width:900px){.lista .krok{display:none}.tl-cela{display:none}}
 @media (max-width:640px){
-  .lista{padding:0 14px}.lista .cela{display:none}
-  main{padding:84px 16px 104px}
-  .ovladani{padding:0 16px}
-  .tl{padding:12px 18px}
+  .lista{padding:0 10px;gap:8px}.lista img{height:28px}
+  .ulozeno{font-size:12px}
+  .tl{padding:8px 14px;font-size:14px}
+  main{padding:84px 16px 32px}
   .shrnuti .radek{grid-template-columns:1fr auto}
-  .shrnuti .odpoved{grid-column:1/2}
 }
 </style>
 </head>
@@ -79,95 +89,119 @@ main{min-height:100%;padding:96px 24px 110px;display:flex;align-items:center;jus
 <header class="lista">
   <img src="../assets/img/mriservis-logo.svg" alt="MRI Servis">
   <span class="krok" id="krok"></span>
-  <button class="cela" id="cela" type="button">Celá obrazovka</button>
+  <span class="mezera"></span>
+  <span class="ulozeno" id="ulozeno" aria-live="polite"></span>
+  <button class="tl tl-zpet" id="zpet" type="button">← Zpět</button>
+  <button class="tl tl-hlavni" id="dal" type="button">Dál →</button>
+  <button class="tl tl-cela" id="cela" type="button">Celá obrazovka</button>
 </header>
 <div class="prubeh" id="prubeh" style="width:0"></div>
 <main><div class="obrazovka" id="obrazovka"></div></main>
-<footer class="ovladani">
-  <button class="tl tl-zpet" id="zpet" type="button">← Zpět</button>
-  <span class="ulozeno" id="ulozeno" aria-live="polite"></span>
-  <button class="tl tl-hlavni" id="dal" type="button">Dál →</button>
-</footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Náhled">
   <button class="zavrit" id="zavrit" type="button" aria-label="Zavřít">×</button>
   <img id="lb-img" alt="">
   <a class="odkaz" id="lb-odkaz" target="_blank" rel="noopener">Otevřít stránku v novém okně</a>
 </div>
 <script>
-/* Odpovědi se ukládají do Google Tabulky Sensia (Apps Script). */
+/* Odpovědi se ukládají do Google Tabulky Sensia (Apps Script, kód ve skripty/rozhodnuti_apps_script.gs). */
 var ULOZIT_URL = 'https://script.google.com/macros/s/AKfycbyENpLlOFpbOqZqC1aaVAoAEL__lev_otIEP6Z5qY4RjJbZ8_CYGJvW89V_ssr0kYdEkA/exec';
 var NAHLEDY = 'https://ondrej-kratochvil.github.io/mriservis-web/';
 
-var OTAZKY = [
-  {id:'kdo', stitek:'Než začneme', nadpis:'Kdo průvodce vyplňuje?',
-   uvod:'Odpovědi se ukládají průběžně. Když průvodce zavřete, příště budete pokračovat tam, kde jste skončili.',
+/*
+ * Kroky průvodce. typ 'info' = vysvětlující obrazovka bez volby, jinak otázka.
+ * U možnosti: h = název, p = popis, img/url = náhled, dop = doporučujeme,
+ * cena = odhad náročnosti, pozn = po výběru otevřít poznámku (nepřeskakovat dál).
+ */
+var KROKY = [
+  {typ:'info', sekce:'Úvod', nadpis:'Společně rozhodneme, jak dál',
+   html:'<p>Připravili jsme několik věcí, ve kterých potřebujeme Vaše rozhodnutí. Místo dlouhého e-mailu Vám ukážeme možnosti a stačí kliknout na tu, která Vám vyhovuje.</p>' +
+        '<ul><li><b>Nový web MRI Servis</b>: varianta, obsah, jazyky, kde poběží</li><li><b>Podepisování dokumentů</b>: potvrzování převzetí revizí a dokumentace zákazníkem</li></ul>' +
+        '<p><b>Jak to funguje:</b></p>' +
+        '<ul><li>Na každé obrazovce je jedna otázka. <b>Kliknutím na možnost</b> ji vyberete a průvodce přejde na další otázku.</li>' +
+        '<li>Možnost, kterou doporučujeme, má štítek <span class="doporuceno">Doporučujeme</span>. U některých je i odhad náročnosti v hodinách.</li>' +
+        '<li>Tlačítko <b>Zvětšit</b> na obrázku ukáže náhled webu, odkaz pod ním otevře celou stránku.</li>' +
+        '<li>Chcete-li něco doplnit, klikněte na <b>Chci něco dopsat</b> pod možnostmi. Když možnost poznámku vyžaduje (třeba jméno), otevře se sama.</li>' +
+        '<li>Tlačítky <b>Zpět</b> a <b>Dál</b> nahoře se můžete vracet. Na konci uvidíte shrnutí a odpovědi odešlete.</li></ul>' +
+        '<p>Zabere to asi 10 minut. Odpovědi se ukládají průběžně, takže můžete kdykoli přestat a příště pokračovat.</p>'},
+  {id:'kdo', sekce:'Úvod', nadpis:'Kdo průvodce vyplňuje?',
    moznosti:[
      {h:'Marek Drgáč'},
      {h:'Dita Macháčková'},
-     {h:'Někdo jiný', p:'Jméno napište do poznámky níže.'}]},
-  {id:'varianta', stitek:'Web 1 z 11', nadpis:'Kterou variantu webu dokončíme?',
+     {h:'Někdo jiný', p:'Napište prosím do poznámky své jméno.', pozn:'Vaše jméno'}]},
+
+  {typ:'info', sekce:'Web', nadpis:'Nový web MRI Servis',
+   html:'<p>Cílem je spustit nový web do Vánoc. Návrh už existuje ve třech variantách, teď potřebujeme rozhodnout, kterou dokončíme a co na ní bude.</p>' +
+        '<p>Web za nás programuje umělá inteligence, platí se jen náš čas: komunikace, kontrola výsledku a spuštění. <b>Odhad pro web je 2 až 10 hodin</b>, fakturováno v rámci MRI Pro. U možností uvádíme, kolik hodin přidají k základu.</p>'},
+  {id:'varianta', sekce:'Web', nadpis:'Kterou variantu webu dokončíme?',
    uvod:'Kliknutím na „Zvětšit“ uvidíte náhled, odkaz pod ním otevře celou stránku.',
    moznosti:[
-     {h:'Současná', p:'Světlá, dvě stránky (MRI Servis a MRI Pro). Je nejblíž tomu, na čem jsme se domluvili 20. 11.', img:'img/soucasna.webp', url:'', dop:true},
-     {h:'Současná + časté dotazy z C', p:'Současná varianta, doplníme sekci Časté dotazy z varianty C.', img:'img/c-dotazy.webp', url:'varianta-c/#dotazy'},
-     {h:'Varianta B', p:'Služby rozdělené po oblastech, samostatná stránka Služby, víc výzev k poptávce.', img:'img/varianta-b.webp', url:'varianta/'},
-     {h:'Varianta C', p:'Současná doplněná o časté dotazy, servisní telefon a animaci.', img:'img/varianta-c.webp', url:'varianta-c/'}]},
-  {id:'administrace', stitek:'Web 2 z 11', nadpis:'Chcete si web upravovat sami?',
+     {h:'Současná', p:'Světlá, dvě stránky (MRI Servis a MRI Pro). Odpovídá dohodě z 20. 11.', img:'img/soucasna.webp', url:'', cena:'v základu'},
+     {h:'Varianta B', p:'Služby rozdělené po oblastech, samostatná stránka Služby, víc výzev k poptávce.', img:'img/varianta-b.webp', url:'varianta/', cena:'+2 až 4 h'},
+     {h:'Varianta C', p:'Současná doplněná o časté dotazy, servisní telefon a animaci.', img:'img/varianta-c.webp', url:'varianta-c/', cena:'+0,5 až 1 h'},
+     {h:'Současná + časté dotazy z C', p:'Současná varianta, kterou Marek vybral jako hlavní, doplněná o sekci Časté dotazy z varianty C. Odpovědi na dotazy předem ušetří telefonáty.', img:'img/c-dotazy.webp', url:'varianta-c/#dotazy', cena:'+0,5 h', dop:true}]},
+  {id:'administrace', sekce:'Web', nadpis:'Chcete si web upravovat sami?',
    moznosti:[
-     {h:'Ne, změny pošleme e-mailem', p:'Web bez administrace je levnější, bezpečnější a nepotřebuje údržbu. Změny zapracujeme obvykle do hodiny.', dop:true},
-     {h:'Ano, chceme administraci', p:'Texty a fotky si budete měnit sami. Znamená to výrazně víc práce a potom průběžnou údržbu.'}]},
-  {id:'stranky', stitek:'Web 3 z 11', nadpis:'Jaké stránky web bude mít?',
+     {h:'Ne, změny pošleme e-mailem', p:'Web bez administrace je bezpečnější a nepotřebuje aktualizace. Změny zapracujeme obvykle do hodiny.', cena:'v základu', dop:true},
+     {h:'Ano, chceme administraci', p:'Texty a fotky si budete měnit sami. Potom je potřeba průběžná údržba systému.', cena:'+15 až 25 h a údržba'}]},
+  {id:'stranky', sekce:'Web', nadpis:'Jaké stránky web bude mít?',
    moznosti:[
-     {h:'MRI Servis, MRI Pro a Kariéra', p:'Jak jsme se domluvili 20. 11.', img:'img/soucasna.webp', url:'', dop:true},
-     {h:'Navíc samostatná stránka Služby', p:'Podrobný přehled služeb po oblastech jako ve variantě B.', img:'img/sluzby-b.webp', url:'varianta/sluzby/'}]},
-  {id:'texty', stitek:'Web 4 z 11', nadpis:'Jak to uděláme s texty?',
+     {h:'MRI Servis, MRI Pro a Kariéra', p:'Jak jsme se domluvili 20. 11.', img:'img/soucasna.webp', url:'', cena:'v základu', dop:true},
+     {h:'Navíc samostatná stránka Služby', p:'Podrobný přehled služeb po oblastech jako ve variantě B.', img:'img/sluzby-b.webp', url:'varianta/sluzby/', cena:'+1 až 2 h'}]},
+  {id:'texty', sekce:'Web', nadpis:'Jak to uděláme s texty?',
    moznosti:[
-     {h:'Necháme návrh, pošleme jen opravy', p:'Nejrychlejší cesta. Opravy (počet zaměstnanců, historie firmy, služby, texty z inzerátů na Kariéru) můžete napsat do poznámky níže, nebo poslat později.', dop:true},
-     {h:'Dodáme vlastní texty', p:'Napíšete texty sami a pošlete je najednou.'}]},
-  {id:'fotky', stitek:'Web 5 z 11', nadpis:'Fotky ze zakázek',
+     {h:'Necháme návrh, pošleme jen opravy', p:'Nejrychlejší cesta. Opravy (počet zaměstnanců, historie firmy, služby, texty na Kariéru) můžete napsat rovnou do poznámky, nebo poslat později.', cena:'v základu', dop:true, pozn:'Opravy textů (nepovinné, můžete poslat i později)'},
+     {h:'Dodáme vlastní texty', p:'Napíšete texty sami a pošlete je najednou.', cena:'+1 až 2 h'}]},
+  {id:'fotky', sekce:'Web', nadpis:'Fotky ze zakázek',
    moznosti:[
-     {h:'Spustit se současnými fotkami', p:'Nové fotky ze zakázek doplníme, až přijdou. Stačí originály z telefonu.', img:'img/reference.webp', url:'#reference', dop:true},
-     {h:'Pošleme nové fotky před spuštěním', p:'Spuštění pak počká na fotky.'}]},
-  {id:'loga', stitek:'Web 6 z 11', nadpis:'Loga zákazníků na webu',
+     {h:'Spustit se současnými fotkami', p:'Nové fotky ze zakázek doplníme, až přijdou. Stačí originály z telefonu.', img:'img/reference.webp', url:'#reference', cena:'v základu', dop:true},
+     {h:'Pošleme nové fotky před spuštěním', p:'Spuštění pak počká na fotky.', cena:'+0,5 až 1 h'}]},
+  {id:'loga', sekce:'Web', nadpis:'Loga zákazníků na webu',
    uvod:'Loga zákazníků smíme uvést jen se souhlasem dané firmy.',
    moznosti:[
-     {h:'Zatím bez log', p:'Spustíme bez log, doplnit je jde kdykoli později.', dop:true},
-     {h:'S logy firem, které souhlasí', p:'Které firmy to jsou, napište prosím do poznámky níže.'}]},
-  {id:'jazyk', stitek:'Web 7 z 11', nadpis:'V jakých jazycích?',
+     {h:'Zatím bez log', p:'Spustíme bez log, doplnit je jde kdykoli později.', cena:'v základu', dop:true},
+     {h:'S logy firem, které souhlasí', p:'Napište prosím do poznámky, které firmy to jsou.', cena:'+0,5 až 1 h', pozn:'Které firmy souhlasí s uvedením loga'}]},
+  {id:'jazyk', sekce:'Web', nadpis:'V jakých jazycích?',
+   uvod:'Pracujete pro provozy v Česku i na Slovensku. Zákazníka osloví, když web mluví jeho mateřštinou. Překlad připravíme, Vy jen zkontrolujete text.',
    moznosti:[
-     {h:'Jen čeština', dop:true},
-     {h:'Čeština a slovenština'},
-     {h:'Čeština a angličtina'},
-     {h:'Čeština, slovenština i angličtina'}]},
-  {id:'hosting', stitek:'Web 8 z 11', nadpis:'Kde bude web běžet?',
+     {h:'Jen čeština', cena:'v základu'},
+     {h:'Čeština a slovenština', p:'Slovenští zákazníci najdou web ve svém jazyce.', cena:'+1 až 2 h', dop:true},
+     {h:'Čeština a angličtina', p:'Pro zahraniční zákazníky a výrobce strojů.', cena:'+1 až 2 h'},
+     {h:'Čeština, slovenština i angličtina', cena:'+2 až 3 h'}]},
+  {id:'hosting', sekce:'Web', nadpis:'Kde bude web běžet?',
    moznosti:[
-     {h:'Zůstat u Forpsi', p:'Web nezávisí na MRI Pro a nic se nestěhuje.', dop:true},
-     {h:'Na serveru MRI Pro', p:'Bez dalšího poplatku, ale při výpadku MRI Pro nepojede ani web.'}]},
-  {id:'navstevnost', stitek:'Web 9 z 11', nadpis:'Chcete vidět, kolik lidí web navštíví?',
+     {h:'Na serveru MRI Pro', p:'Server spravujeme sami, takže máme mnohem širší možnosti (formuláře, napojení na MRI Pro, měření návštěvnosti bez cizích služeb) a změny nasadíme hned. Bez měsíčního poplatku.', cena:'+1 až 2 h (přesun)', dop:true},
+     {h:'Zůstat u Forpsi', p:'Webhosting za zhruba 80 Kč měsíčně s omezenými možnostmi. Změny nahráváme přes přístup k Forpsi.', cena:'v základu'}]},
+  {id:'navstevnost', sekce:'Web', nadpis:'Chcete vidět, kolik lidí web navštíví?',
    moznosti:[
-     {h:'Ano, měřit návštěvnost', p:'Uvidíte počet návštěv a odkud lidé přišli. Na webu kvůli tomu přibude lišta se souhlasem s cookies.', dop:true},
-     {h:'Ne, neměřit', p:'Web bude bez lišty s cookies. Měření se dá doplnit později.'}]},
-  {id:'mripro_stranka', stitek:'Web 10 z 11', nadpis:'Co má slibovat stránka MRI Pro?',
-   uvod:'Stránka teď uvádí i funkce, které aplikace zatím neumí: hlášení výpadků servisnímu technikovi a stažení dat z grafu do Excelu.',
+     {h:'Ano, měřit návštěvnost', p:'Uvidíte počet návštěv a odkud lidé přišli. Na webu kvůli tomu přibude lišta se souhlasem s cookies.', cena:'+1 h', dop:true},
+     {h:'Ne, neměřit', p:'Web bude bez lišty s cookies. Měření se dá doplnit později.', cena:'v základu'}]},
+  {id:'mripro_stranka', sekce:'Web', nadpis:'Funkce MRI Pro, které aplikace zatím neumí',
+   uvod:'Stránka MRI Pro na webu uvádí i dvě funkce, které aplikace zatím neumí: hlášení výpadků servisnímu technikovi a stažení dat z grafu do Excelu. Co s nimi?',
    moznosti:[
-     {h:'Jen to, co aplikace umí', p:'Ostatní funkce uvedeme jako „připravujeme“.', img:'img/mri-pro-funkce.webp', url:'mri-pro/#funkce', dop:true},
-     {h:'Funkce, které zatím neumí, vypustit'},
-     {h:'Nechat, jak to je', p:'Počítáme s tím, že funkce budou hotové do spuštění webu.'}]},
-  {id:'podklady', stitek:'Web 11 z 11', nadpis:'Kdo pošle podklady a kdo dá konečné ano?',
-   uvod:'Abychom stihli spuštění do Vánoc, potřebujeme podklady najednou od jednoho člověka, nejpozději v pátek 11. 12.',
+     {h:'Ponechat s označením „připravujeme“', p:'Zákazník uvidí, kam se aplikace vyvíjí, a nebude čekat, že to umí už teď.', img:'img/mri-pro-funkce.webp', url:'mri-pro/#funkce', cena:'v základu', dop:true},
+     {h:'Úplně je vypustit', p:'Na webu bude jen to, co aplikace umí dnes. Doplníme je, až budou hotové.', cena:'v základu'},
+     {h:'Nechat, jak to je', p:'Počítáme s tím, že funkce budou hotové do spuštění webu.', cena:'v základu'}]},
+  {id:'podklady_kdo', sekce:'Web', nadpis:'Kdo nám pošle podklady?',
+   uvod:'Abychom stihli spuštění do Vánoc, potřebujeme podklady (opravy textů, fotky, kontakty) najednou od jednoho člověka, nejpozději v pátek 11. 12.',
    moznosti:[
-     {h:'Podklady Dita, konečné ano Marek', dop:true},
-     {h:'Podklady i konečné ano Marek'},
-     {h:'Podklady i konečné ano Dita'},
-     {h:'Jinak', p:'Napište do poznámky.'}]},
-  {id:'signi', stitek:'Potvrzování převzetí dokumentů', nadpis:'Vyzkoušíte službu Signi?',
-   uvod:'Zákazník dostane odkaz e-mailem a převzetí revize nebo dokumentace potvrdí na telefonu. Doporučujeme Signi: po registraci 3 dokumenty zdarma, potom se platí jen za podepsaný dokument (38 Kč), bez paušálu.',
+     {h:'Dita Macháčková', dop:true},
+     {h:'Marek Drgáč'},
+     {h:'Někdo jiný', p:'Napište do poznámky kdo.', pozn:'Kdo pošle podklady'}]},
+  {id:'schvaluje', sekce:'Web', nadpis:'Kdo dá konečné ano ke spuštění?',
    moznosti:[
-     {h:'Ano, vyzkoušíme 3 dokumenty zdarma', p:'Na skutečné revizi. Podle zkušenosti pak rozhodneme o napojení na MRI Pro.', dop:true},
+     {h:'Marek Drgáč', dop:true},
+     {h:'Dita Macháčková'},
+     {h:'Někdo jiný', p:'Napište do poznámky kdo.', pozn:'Kdo schvaluje spuštění'}]},
+
+  {typ:'info', sekce:'Podepisování dokumentů', nadpis:'Potvrzování převzetí dokumentů',
+   html:'<p>Na schůzce 20. 11. jste chtěli mít doklad, že zákazník převzal revizi nebo dokumentaci. Místo vývoje vlastního řešení doporučujeme hotovou službu: zákazník dostane odkaz e-mailem a převzetí potvrdí na telefonu.</p>' +
+        '<p>Porovnali jsme sedm služeb, nejlépe vychází <b>Signi</b>: po registraci 3 dokumenty zdarma, potom se platí jen za podepsaný dokument (38 Kč), bez paušálu. <a href="https://docs.google.com/document/d/1odrvrEP1RShOAih_OjZEk52W0VNiugh3NSsCbqqUUVY/edit" target="_blank" rel="noopener" style="color:var(--oranz-tm);font-weight:600">Srovnání služeb ↗</a></p>'},
+  {id:'signi', sekce:'Podepisování dokumentů', nadpis:'Vyzkoušíte službu Signi?',
+   moznosti:[
+     {h:'Ano, vyzkoušíme 3 dokumenty zdarma', p:'Na skutečné revizi. Podle zkušenosti pak rozhodneme o napojení na MRI Pro.', cena:'zdarma, potom 38 Kč za dokument', dop:true},
      {h:'Zatím ne', p:'Vrátíme se k tomu později.'},
-     {h:'Chceme jiné řešení', p:'Napište do poznámky jaké.'}],
-   odkaz:{text:'Srovnání služeb v Google dokumentu', url:'https://docs.google.com/document/d/1odrvrEP1RShOAih_OjZEk52W0VNiugh3NSsCbqqUUVY/edit'}},
-  {id:'signi_pocet', stitek:'Potvrzování převzetí dokumentů', nadpis:'Kolik takových dokumentů měsíčně posíláte?',
+     {h:'Chceme jiné řešení', p:'Napište do poznámky jaké.', pozn:'Jaké řešení byste chtěli'}]},
+  {id:'signi_pocet', sekce:'Podepisování dokumentů', nadpis:'Kolik takových dokumentů měsíčně posíláte?',
    uvod:'Podle počtu doporučíme, jestli stačí placení za dokument, nebo se vyplatí tarif s napojením na MRI Pro.',
    moznosti:[
      {h:'Do 10 měsíčně'},
@@ -176,56 +210,84 @@ var OTAZKY = [
      {h:'Nevím'}]}
 ];
 
-var stav = {id:'', krok:0, odpovedi:{}, odeslano:false};
-try { var ul = JSON.parse(localStorage.getItem('mri-rozhodnuti') || 'null'); if (ul && ul.odpovedi) stav = ul; } catch (e) {}
+var OTAZKY = KROKY.filter(function (k) { return k.typ !== 'info'; });
+var SEKCE = [];
+KROKY.forEach(function (k) { if (SEKCE.indexOf(k.sekce) === -1) SEKCE.push(k.sekce); });
+
+var KLIC = 'mri-rozhodnuti-v2';
+var stav = {id:'', krok:0, odpovedi:{}};
+try { var ul = JSON.parse(localStorage.getItem(KLIC) || 'null'); if (ul && ul.odpovedi) stav = ul; } catch (e) {}
 if (!stav.id) stav.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 var el = function (id) { return document.getElementById(id); };
-var POCET = OTAZKY.length + 2; /* otázky, shrnutí, poděkování */
+var POCET = KROKY.length + 2; /* kroky, shrnutí, poděkování */
 
-function ulozLokalne() { try { localStorage.setItem('mri-rozhodnuti', JSON.stringify(stav)); } catch (e) {} }
+function ulozLokalne() { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch (e) {} }
 
 var casovac = null;
 function ulozDoCloudu(hotovo) {
   ulozLokalne();
-  if (ULOZIT_URL.indexOf('http') !== 0) { el('ulozeno').textContent = ''; return Promise.resolve(); }
+  if (ULOZIT_URL.indexOf('http') !== 0) return Promise.resolve();
   el('ulozeno').textContent = 'Ukládám…';
   var data = {id: stav.id, hotovo: !!hotovo, odpovedi: {}};
   OTAZKY.forEach(function (q) {
     var o = stav.odpovedi[q.id] || {};
-    data.odpovedi[q.nadpis] = (o.volba || '') + (o.poznamka ? ' | Poznámka: ' + o.poznamka : '');
+    data.odpovedi[q.sekce + ': ' + q.nadpis] = (o.volba || '') + (o.poznamka ? ' | Poznámka: ' + o.poznamka : '');
   });
-  data.kdo = (stav.odpovedi.kdo || {}).volba || '';
+  var kdo = stav.odpovedi.kdo || {};
+  data.kdo = (kdo.volba || '') + (kdo.poznamka ? ' (' + kdo.poznamka + ')' : '');
   return fetch(ULOZIT_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
     .then(function () { el('ulozeno').textContent = 'Uloženo ✓'; })
-    .catch(function () { el('ulozeno').textContent = 'Neuloženo, zkusím to znovu u další odpovědi.'; });
+    .catch(function () { el('ulozeno').textContent = 'Neuloženo, zkusím znovu'; });
 }
 function ulozPozdeji() { clearTimeout(casovac); casovac = setTimeout(function () { ulozDoCloudu(false); }, 1200); }
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function popisKroku(k) {
+  if (k >= KROKY.length) return '';
+  var s = KROKY[k].sekce;
+  var vSekci = OTAZKY.filter(function (q) { return q.sekce === s; });
+  var q = KROKY[k];
+  var poradi = q.typ === 'info' ? 0 : vSekci.indexOf(q) + 1;
+  return '<b>' + esc(s) + '</b>' + (poradi ? ' · otázka ' + poradi + ' z ' + vSekci.length : '');
+}
 
 function vykresli() {
   var k = stav.krok, box = el('obrazovka');
   el('prubeh').style.width = Math.round(k / (POCET - 1) * 100) + '%';
   el('zpet').hidden = k === 0 || k === POCET - 1;
   el('dal').hidden = false;
+  el('krok').innerHTML = popisKroku(k);
   box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
-  if (k < OTAZKY.length) {
-    var q = OTAZKY[k], o = stav.odpovedi[q.id] || {};
-    el('krok').textContent = 'Otázka ' + (k + 1) + ' z ' + OTAZKY.length;
-    var h = '<span class="stitek">' + esc(q.stitek) + '</span><h1>' + esc(q.nadpis) + '</h1>';
-    if (q.uvod) h += '<p class="uvod">' + esc(q.uvod) + '</p>'; else h += '<div style="height:18px"></div>';
+  if (k < KROKY.length && KROKY[k].typ === 'info') {
+    var inf = KROKY[k];
+    box.innerHTML = '<div class="info"><span class="stitek">' + esc(inf.sekce) + '</span><h1>' + esc(inf.nadpis) + '</h1>' + inf.html + '</div>';
+    el('dal').textContent = k === 0 ? 'Začít →' : 'Dál →';
+    el('dal').disabled = false;
+  } else if (k < KROKY.length) {
+    var q = KROKY[k], o = stav.odpovedi[q.id] || {};
+    var maObr = q.moznosti.some(function (m) { return m.img; });
+    var maCenu = q.moznosti.some(function (m) { return m.cena; });
+    var radku = 3 + (maObr ? 1 : 0) + (maCenu ? 1 : 0);
+    var h = '<span class="stitek">' + esc(q.sekce) + '</span><h1>' + esc(q.nadpis) + '</h1>';
+    h += q.uvod ? '<p class="uvod">' + esc(q.uvod) + '</p>' : '<div style="height:14px"></div>';
     h += '<div class="moznosti" role="radiogroup" aria-label="' + esc(q.nadpis) + '">';
     q.moznosti.forEach(function (m, i) {
       var vyb = o.volba === m.h;
-      h += '<div class="moznost' + (vyb ? ' vybrano' : '') + '" role="radio" tabindex="0" aria-checked="' + vyb + '" data-i="' + i + '">';
+      h += '<div class="moznost' + (vyb ? ' vybrano' : '') + '" style="grid-row:span ' + radku + '" role="radio" tabindex="0" aria-checked="' + vyb + '" data-i="' + i + '">';
       h += '<span class="fajfka">✓</span>';
-      if (m.img) h += '<img class="nahled" src="' + m.img + '" alt="Náhled: ' + esc(m.h) + '" loading="lazy"><button class="zvetsit" type="button" data-zvetsit="' + i + '">Zvětšit</button>';
-      h += '<div class="telo">' + (m.dop ? '<span class="doporuceno">Doporučujeme</span>' : '') + '<h3>' + esc(m.h) + '</h3>' + (m.p ? '<p>' + esc(m.p) + '</p>' : '') + '</div></div>';
+      if (maObr) h += m.img ? '<img class="nahled" src="' + m.img + '" alt="Náhled: ' + esc(m.h) + '" loading="lazy">' : '<span class="bez-nahledu"></span>';
+      if (m.img) h += '<button class="zvetsit" type="button" data-zvetsit="' + i + '">Zvětšit</button>';
+      h += '<div class="slot">' + (m.dop ? '<span class="doporuceno">Doporučujeme</span>' : '') + '</div>';
+      h += '<h3>' + esc(m.h) + '</h3><p class="popis">' + (m.p ? esc(m.p) : '') + '</p>';
+      if (maCenu) h += '<div class="cena">' + (m.cena ? '<span>Odhad: ' + esc(m.cena) + '</span>' : '') + '</div>';
+      h += '</div>';
     });
     h += '</div>';
-    if (q.odkaz) h += '<p style="margin-top:18px"><a href="' + q.odkaz.url + '" target="_blank" rel="noopener" style="color:var(--oranz-tm);font-weight:600">' + esc(q.odkaz.text) + ' ↗</a></p>';
-    h += '<details class="poznamka"' + (o.poznamka ? ' open' : '') + '><summary>Chci něco dopsat (nepovinné)</summary><textarea id="pozn" placeholder="Poznámka k této otázce">' + esc(o.poznamka || '') + '</textarea></details>';
+    var zvolena = q.moznosti.filter(function (m) { return m.h === o.volba; })[0];
+    var vyzva = zvolena && zvolena.pozn;
+    h += '<details class="poznamka' + (vyzva ? ' vyzva' : '') + '" id="pozn-box"' + (o.poznamka || vyzva ? ' open' : '') + '><summary>' + (vyzva ? esc(vyzva) : 'Chci něco dopsat (nepovinné)') + '</summary><textarea id="pozn" placeholder="Poznámka k této otázce">' + esc(o.poznamka || '') + '</textarea>' + (vyzva ? '<p class="napoveda">Až to napíšete, pokračujte tlačítkem Dál nahoře.</p>' : '') + '</details>';
     box.innerHTML = h;
     el('dal').textContent = 'Dál →';
     el('dal').disabled = !o.volba;
@@ -239,39 +301,51 @@ function vykresli() {
         c.classList.add('vybrano'); c.setAttribute('aria-checked', 'true');
         el('dal').disabled = false;
         ulozDoCloudu(false);
-        var pozn = el('pozn');
-        if (!(pozn && pozn.closest('details').open)) setTimeout(function () { jdi(1); }, 450);
+        var pb = el('pozn-box');
+        if (m.pozn) {
+          pb.open = true; pb.classList.add('vyzva');
+          pb.querySelector('summary').textContent = m.pozn;
+          if (!pb.querySelector('.napoveda')) pb.insertAdjacentHTML('beforeend', '<p class="napoveda">Až to napíšete, pokračujte tlačítkem Dál nahoře.</p>');
+          el('pozn').focus();
+          pb.scrollIntoView({behavior: 'smooth', block: 'center'});
+        } else if (!pb.open) {
+          setTimeout(function () { jdi(1); }, 450);
+        }
       };
       c.addEventListener('click', vyber);
       c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vyber(ev); } });
     });
     box.querySelectorAll('[data-zvetsit]').forEach(function (b) {
-      b.addEventListener('click', function (ev) { ev.stopPropagation(); var m = q.moznosti[+b.dataset.zvetsit]; otevriNahled(m); });
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); otevriNahled(q.moznosti[+b.dataset.zvetsit]); });
     });
     el('pozn').addEventListener('input', function (ev) {
       stav.odpovedi[q.id] = stav.odpovedi[q.id] || {};
       stav.odpovedi[q.id].poznamka = ev.target.value;
       ulozPozdeji();
     });
-  } else if (k === OTAZKY.length) {
-    el('krok').textContent = 'Shrnutí';
-    var h2 = '<span class="stitek">Hotovo, ještě kontrola</span><h1>Shrnutí odpovědí</h1><p class="uvod">Když něco chcete změnit, klikněte na „Změnit“. Pak odpovědi odešlete.</p><div class="shrnuti">';
+  } else if (k === KROKY.length) {
+    var h2 = '<span class="stitek">Hotovo, ještě kontrola</span><h1>Shrnutí odpovědí</h1><p class="uvod">Když něco chcete změnit, klikněte na „Změnit“. Pak odpovědi odešlete tlačítkem nahoře.</p>';
     var chybi = 0;
-    OTAZKY.forEach(function (q, i) {
-      var o = stav.odpovedi[q.id] || {};
-      if (!o.volba) chybi++;
-      h2 += '<div class="radek"><span class="otazka">' + esc(q.nadpis) + '</span><span class="odpoved' + (o.volba ? '' : ' chybi') + '">' + (o.volba ? esc(o.volba) : 'bez odpovědi') + (o.poznamka ? '<br><em>' + esc(o.poznamka) + '</em>' : '') + '</span><button type="button" data-k="' + i + '">Změnit</button></div>';
+    SEKCE.forEach(function (s) {
+      var qs = OTAZKY.filter(function (q) { return q.sekce === s; });
+      if (!qs.length) return;
+      h2 += '<div class="shrnuti"><h2>' + esc(s) + '</h2>';
+      qs.forEach(function (q) {
+        var o = stav.odpovedi[q.id] || {};
+        if (!o.volba) chybi++;
+        h2 += '<div class="radek"><span class="otazka">' + esc(q.nadpis) + '</span><span class="odpoved' + (o.volba ? '' : ' chybi') + '">' + (o.volba ? esc(o.volba) : 'bez odpovědi') + (o.poznamka ? '<br><em>' + esc(o.poznamka) + '</em>' : '') + '</span><button type="button" data-k="' + KROKY.indexOf(q) + '">Změnit</button></div>';
+      });
+      h2 += '</div>';
     });
-    h2 += '</div>';
-    if (chybi) h2 += '<p class="uvod" style="margin-top:16px">Bez odpovědi: ' + chybi + '. Odeslat jde i tak, k těm otázkám se vrátíme.</p>';
+    if (chybi) h2 += '<p class="uvod">Bez odpovědi: ' + chybi + '. Odeslat jde i tak, k těm otázkám se vrátíme.</p>';
     box.innerHTML = h2;
     box.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { stav.krok = +b.dataset.k; ulozLokalne(); vykresli(); }); });
+    el('krok').innerHTML = '<b>Shrnutí</b>';
     el('dal').textContent = 'Odeslat odpovědi';
     el('dal').disabled = false;
   } else {
-    el('krok').textContent = '';
     box.innerHTML = '<span class="stitek">Odesláno</span><h1 class="velke">Děkujeme!</h1><p class="uvod">Odpovědi máme. Ozveme se s dalším postupem. Kdybyste chtěli něco změnit, můžete se v průvodci vrátit.</p><button class="tl tl-zpet" type="button" id="znovu">Zpět ke shrnutí</button>';
-    el('znovu').addEventListener('click', function () { stav.krok = OTAZKY.length; ulozLokalne(); vykresli(); });
+    el('znovu').addEventListener('click', function () { stav.krok = KROKY.length; ulozLokalne(); vykresli(); });
     el('dal').hidden = true; el('zpet').hidden = true;
   }
   window.scrollTo(0, 0);
@@ -280,9 +354,9 @@ function vykresli() {
 function jdi(smer) {
   var cil = stav.krok + smer;
   if (cil < 0 || cil > POCET - 1) return;
-  if (stav.krok === OTAZKY.length && smer > 0) {
+  if (stav.krok === KROKY.length && smer > 0) {
     el('dal').disabled = true;
-    ulozDoCloudu(true).then(function () { stav.odeslano = true; stav.krok = cil; ulozLokalne(); vykresli(); });
+    ulozDoCloudu(true).then(function () { stav.krok = cil; ulozLokalne(); vykresli(); });
     return;
   }
   stav.krok = cil; ulozLokalne(); vykresli();
@@ -302,7 +376,7 @@ el('zpet').addEventListener('click', function () { jdi(-1); });
 document.addEventListener('keydown', function (ev) {
   if (el('lightbox').classList.contains('otevreno')) { if (ev.key === 'Escape') zavriNahled(); return; }
   if (ev.target.tagName === 'TEXTAREA') return;
-  if (ev.key === 'ArrowRight' && !el('dal').disabled && !el('dal').hidden && stav.krok < OTAZKY.length) jdi(1);
+  if (ev.key === 'ArrowRight' && !el('dal').disabled && !el('dal').hidden && stav.krok < KROKY.length) jdi(1);
   if (ev.key === 'ArrowLeft' && !el('zpet').hidden) jdi(-1);
 });
 el('cela').addEventListener('click', function () {
