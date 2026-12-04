@@ -44,6 +44,8 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
 .info p{font-size:clamp(18px,1.8vw,22px);max-width:860px;margin:0 0 16px}
 .info ul{font-size:clamp(17px,1.6vw,20px);max-width:860px;padding-left:1.2em;margin:0 0 20px}
 .info li{margin-bottom:6px}
+.tl-velke{font-size:18px;padding:14px 34px;margin-top:12px}
+.tl-velke:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .moznosti{display:grid;column-gap:18px;row-gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .moznost{position:relative;text-align:left;background:var(--bila);border:2px solid var(--linka);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:subgrid;row-gap:0;transition:border-color .15s,transform .15s,box-shadow .15s;cursor:pointer}
 .moznost:hover{border-color:var(--oranz);transform:translateY(-2px);box-shadow:0 10px 28px rgba(35,31,32,.10)}
@@ -312,7 +314,8 @@ function vykresli() {
   box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
   if (k < KROKY.length && KROKY[k].typ === 'info') {
     var inf = KROKY[k];
-    box.innerHTML = '<div class="info"><span class="stitek">' + esc(sekce(inf.sekce)) + '</span><h1>' + esc(cisloSekce(inf.sekce) + inf.nadpis) + '</h1>' + inf.html + '</div>';
+    box.innerHTML = '<div class="info"><span class="stitek">' + esc(sekce(inf.sekce)) + '</span><h1>' + esc(cisloSekce(inf.sekce) + inf.nadpis) + '</h1>' + inf.html + '<button class="tl tl-hlavni tl-velke" id="dal-info" type="button">' + (k === 0 ? 'Začít →' : 'Dál →') + '</button></div>';
+    el('dal-info').addEventListener('click', function () { jdi(1); });
     el('dal').textContent = k === 0 ? 'Začít →' : 'Dál →';
     el('dal').disabled = false;
   } else if (k < KROKY.length) {
