@@ -64,6 +64,7 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
 .zvetsit:focus-visible{outline:2px solid var(--tmava);outline-offset:2px}
 .fajfka{display:none;position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--oranz);color:var(--tmava);font-weight:800;align-items:center;justify-content:center;font-size:19px;z-index:1}
 .vybrano .fajfka{display:flex}
+.bez-obr .fajfka{left:auto;right:12px;top:12px}
 .poznamka{margin-top:20px}
 .poznamka summary{cursor:pointer;color:var(--oranz-tm);font-weight:600}
 .poznamka textarea{width:100%;min-height:90px;margin-top:10px;padding:12px 14px;border:2px solid var(--linka);border-radius:12px;font:inherit;background:var(--bila)}
@@ -328,7 +329,7 @@ function vykresli() {
     h += '<div class="moznosti" role="radiogroup" aria-label="' + esc(q.nadpis) + '">';
     q.moznosti.forEach(function (m, i) {
       var vyb = o.volba === m.h;
-      h += '<div class="moznost' + (vyb ? ' vybrano' : '') + '" style="grid-row:span ' + radku + '" role="radio" tabindex="0" aria-checked="' + vyb + '" data-i="' + i + '">';
+      h += '<div class="moznost' + (vyb ? ' vybrano' : '') + (m.img ? '' : ' bez-obr') + '" style="grid-row:span ' + radku + '" role="radio" tabindex="0" aria-checked="' + vyb + '" data-i="' + i + '">';
       h += '<span class="fajfka">✓</span>';
       if (maObr) h += m.img ? '<img class="nahled" src="' + m.img + '" alt="Náhled: ' + esc(m.h) + '" loading="lazy">' : '<span class="bez-nahledu"></span>';
       if (m.img) h += '<button class="zvetsit" type="button" data-zvetsit="' + i + '">Zvětšit</button>';
