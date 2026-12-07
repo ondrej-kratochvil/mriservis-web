@@ -108,7 +108,7 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
   <img src="../assets/img/mriservis-logo.svg" alt="MRI Servis">
   <span class="krok" id="krok"></span>
   <span class="mezera"></span>
-  <span class="odhad" id="odhad" hidden title="Základ webu 2 až 10 h plus vybrané možnosti"></span>
+  <span class="odhad" id="odhad" hidden title="Základ plus vybrané možnosti"></span>
   <span class="ulozeno" id="ulozeno" aria-live="polite"></span>
   <button class="tl tl-zpet" id="zpet" type="button">← Zpět</button>
   <button class="tl tl-hlavni" id="dal" type="button">Dál →</button>
@@ -135,9 +135,9 @@ var KROKY = [
   {typ:'info', sekce:'Úvod', nadpis:'Společně rozhodneme, jak dál',
    html:'<p>Připravili jsme několik věcí, ve kterých potřebujeme Vaše rozhodnutí. Místo dlouhého e-mailu Vám ukážeme možnosti a stačí kliknout na tu, která Vám vyhovuje.</p>' +
         '<p>Průvodce má tyto části:</p>' +
-        /* Pořadí musí odpovídat číslům sekcí (cisloSekce): při přidání sekce (MRI Pro) doplnit bod. */
-        '<ol class="sekce-seznam"><li><b>Web</b>: varianta nového webu, obsah, jazyky, kde poběží</li><li><b>Podepisování dokumentů</b>: potvrzování převzetí revizí a dokumentace zákazníkem</li></ol>' +
-        '<p>Zabere to asi 10 minut.</p>'},
+        /* Pořadí musí odpovídat číslům sekcí (cisloSekce): při přidání sekce doplnit bod. */
+        '<ol class="sekce-seznam"><li><b>Web</b>: varianta nového webu, obsah, jazyky, kde poběží</li><li><b>Podepisování dokumentů</b>: potvrzování převzetí revizí a dokumentace zákazníkem</li><li><b>MRI Pro</b>: novinky v aplikaci, kalendář směn, stav provozů</li></ol>' +
+        '<p>Zabere to asi 15 minut.</p>'},
   {typ:'info', sekce:'Úvod', nadpis:'Jak průvodce funguje',
    html:'<ul><li>Na každé obrazovce je jedna otázka. <b>Kliknutím na možnost</b> ji vyberete a průvodce přejde na další otázku.</li>' +
         '<li>Možnost, kterou doporučujeme, má štítek <span class="doporuceno">Doporučujeme</span>. U některých je i odhad náročnosti v hodinách.</li>' +
@@ -232,7 +232,87 @@ var KROKY = [
      {h:'Do 10 měsíčně'},
      {h:'10 až 50 měsíčně'},
      {h:'Víc než 50 měsíčně'},
-     {h:'Nevím'}]}
+     {h:'Nevím'}]},
+
+  /* ===== Sekce MRI Pro (podklad Jakub 7. 12. 2026) ===== */
+  {typ:'info', sekce:'MRI Pro', nadpis:'Co je v aplikaci MRI Pro nového',
+   html:'<p>Novinky jsou zatím na zkušební verzi aplikace. Na ostrou verzi je nasadíme nejpozději 18. 12.</p>' +
+        '<ul><li><b>Stránka Organizace:</b> vlevo strom provozů, zařízení, kanálů a linek, vpravo detail.</li>' +
+        '<li><b>Výrobní linky</b> v menu: stroje podle toku materiálu.</li>' +
+        '<li><b>Připomínky</b> přímo z aplikace, i se snímkem stránky.</li>' +
+        '<li><b>Chyby ústředen</b> srozumitelně, s vysvětlením podle návodu výrobce.</li>' +
+        '<li><b>Nové logo</b> MRI Pro a MRI Servis v aplikaci, e-mailech i PDF.</li></ul>'},
+  {id:'organizace', sekce:'MRI Pro', nadpis:'Stránka Organizace: vyhovuje Vám takhle?',
+   uvod:'Vlevo strom provozů, zařízení, kanálů a linek, vpravo detail vybrané položky. Kliknutím na „Zvětšit“ snímek zvětšíte.',
+   moznosti:[
+     {h:'Ano, takhle vyhovuje', img:'img/mri-pro-organizace.webp', url:'rozhodnuti/img/mri-pro-organizace.webp', cena:'bez hodin navíc'},
+     {h:'Chceme něco jinak', p:'Napište do poznámky, co změnit.', pozn:'Co na stránce Organizace změnit'}]},
+
+  {typ:'info', sekce:'MRI Pro', nadpis:'Kalendář směn a událostí',
+   html:'<p>Kalendář ukáže, kdy se na provozu pracuje a kdy ne: směny, přestávky, odstávky, poruchy a dovolené. Souhrny a přehledy se pak budou počítat jen z pracovní doby a bude vidět, kolik času stroje stály a proč.</p>' +
+        '<p>Ukázka má oba pohledy, jak jsme se domluvili 20. 11.: vodorovný týden (jako u grafů) a kalendář jako Google. Je v ní legenda a šrafování pro barvoslepé.</p>' +
+        '<p><a href="img/kalendar-tyden-cely.webp" target="_blank" rel="noopener"><img src="img/kalendar-tyden-cely.webp" alt="Ukázka kalendáře: vodorovný týden" style="max-width:100%;border:1px solid #ddd;border-radius:8px"></a></p>' +
+        '<p>Než kalendář naprogramujeme, potřebujeme rozhodnout několik věcí. Rámec je 15 až 25 hodin naší práce a počítá s doporučenými možnostmi. U ostatních uvádíme, o kolik hodin rámec zvýší nebo sníží.</p>'},
+  {id:'kal_rozsah', sekce:'MRI Pro', nadpis:'Pustíme se do kalendáře směn?',
+   uvod:'Kalendář v rámci 15 až 25 hodin: zadávání směn a událostí na provoz, linku i stroj, oba pohledy z ukázky a počítání souhrnů jen z pracovní doby.',
+   moznosti:[
+     {h:'Ano, kalendář v rámci 15 až 25 h', p:'Rámec počítá s doporučenými možnostmi v dalších otázkách.', cena:'15 až 25 h', dop:true},
+     {h:'Zatím ne', p:'Souhrny se dál počítají z celých 24 hodin. Ukázka zůstane, vrátit se k ní jde kdykoli.', cena:'0 h'}]},
+  {id:'kal_prestavky', sekce:'MRI Pro', nadpis:'Jak zadávat přestávky?',
+   uvod:'Hodiny práce vyjdou v obou případech stejně. Liší se, jak se směna zadává a co je v kalendáři vidět.',
+   moznosti:[
+     {h:'Přestávky se zadají u směny', p:'Směna 6–14 s přestávkou 10–10.30. Přestávka je v kalendáři vidět (šrafovaně) a do pracovní doby se nepočítá.', cena:'v základu', dop:true},
+     {h:'Zadá se jen čistá pracovní doba', p:'Směna se zadá jako 6–10 a 10.30–14. Přestávka v kalendáři není, je to mezera mezi úseky.', cena:'o 1 až 2 h méně'}]},
+  {id:'kal_nocni', sekce:'MRI Pro', nadpis:'Ke kterému dni patří noční směna?',
+   uvod:'Noční směna 22–6 z neděle na pondělí.',
+   moznosti:[
+     {h:'Ke dni začátku', p:'Počítá se k neděli. V denním souhrnu a v přehledu je u neděle.', cena:'v základu', dop:true},
+     {h:'Ke dni konce', p:'Počítá se k pondělí. V denním souhrnu a v přehledu je u pondělí.', cena:'v základu'}]},
+  {id:'kal_odstavka_porucha', sekce:'MRI Pro', nadpis:'Odstávka a porucha: jedna věc, nebo dvě?',
+   moznosti:[
+     {h:'Jedna věc s typem', p:'Jeden formulář, vyberete typ (plánovaná odstávka, porucha, počasí…). Zapsat jde na provoz, linku i stroj.', cena:'v základu', dop:true},
+     {h:'Dvě různé věci', p:'Odstávka se zapisuje na provoz nebo linku, porucha jen na konkrétní stroj.', cena:'+1 až 2 h'}]},
+  {id:'kal_porucha', sekce:'MRI Pro', nadpis:'Jak počítat čas poruchy?',
+   uvod:'Příklad: drtič stál v úterý 9.40–11.15 kvůli poruše.',
+   moznosti:[
+     {h:'Nezapočítat', p:'Čas poruchy se z pracovní doby vyřadí, jako by se v tu dobu nepracovalo. Vytížení stroje vyjde vyšší.', cena:'o 1 až 2 h méně'},
+     {h:'Započítat jako ztrátu s důvodem', p:'Čas zůstane v pracovní době jako ztráta. Vytížení vyjde nižší a u čísel bude vidět, kolik ztratila porucha.', cena:'v základu', dop:true}]},
+  {id:'kal_dovolena', sekce:'MRI Pro', nadpis:'Jak zapsat celozávodní dovolenou?',
+   uvod:'Například 23.–31. 12. se na celém provozu nepracuje.',
+   moznosti:[
+     {h:'Jako událost s důvodem', p:'Zapíše se jednou na celý provoz, směny zůstanou a dovolená je přebije. V kalendáři je vidět důvod.', cena:'v základu', dop:true},
+     {h:'Jako rozvrh bez směn', p:'Na dané období se nastaví rozvrh, ve kterém žádné směny nejsou. Důvod v kalendáři vidět není.', cena:'v základu'}]},
+  {id:'kal_obdobi', sekce:'MRI Pro', nadpis:'Co má kalendář ukázat po otevření?',
+   moznosti:[
+     {h:'Týden', p:'Vodorovný týden jako u grafů, na telefonu kalendář.', img:'img/kalendar-tyden.webp', url:'rozhodnuti/img/kalendar-tyden.webp', cena:'v základu', dop:true},
+     {h:'Měsíc', p:'Měsíční kalendář jako Google.', img:'img/kalendar-mesic.webp', url:'rozhodnuti/img/kalendar-mesic.webp', cena:'v základu'}]},
+
+  {id:'hodnoty_barvy', sekce:'MRI Pro', nadpis:'Odlišit hodiny v tabulce Hodnoty kanálu?',
+   uvod:'Připomínka pana Mikluše: na zkušební verzi ukazuje tabulka Hodnoty kanálu najednou 288 řádků, u měření po 5 minutách celý den. Jednotlivé hodiny zatím barevně odlišené nejsou.',
+   moznosti:[
+     {h:'Ano, hodiny střídavě podbarvit', p:'V dlouhé tabulce se líp najde konkrétní čas.', cena:'+0,5 h', dop:true},
+     {h:'Ne, stačí jak je', p:'Tabulka zůstane jednobarevná.', cena:'bez hodin navíc'}]},
+  {id:'planany_rozsahy', sekce:'MRI Pro', nadpis:'Plaňany: týdenní přehled hlásí celý týden „mimo rozsah“',
+   uvod:'Týdenní přehled ukazuje u drtičů v Plaňanech celý týden „mimo rozsah“, přestože data chodí. Nejspíš chybí nastavené rozsahy kanálů „Výkon drtiče“ (chod naprázdno, optimální chod, přetížení).',
+   moznosti:[
+     {h:'Pošleme rozsahy', p:'Napište do poznámky, od kolika do kolika je chod naprázdno, optimální chod a přetížení. Nastavíme je.', cena:'bez hodin navíc', pozn:'Rozsahy pro kanály Výkon drtiče'},
+     {h:'Přehled má psát „rozsahy nenastaveny“', p:'U kanálu bez rozsahů přehled místo „mimo rozsah“ napíše, že rozsahy chybí. Platí pro všechny provozy.', cena:'+1 až 2 h'},
+     {h:'Obojí', p:'Plaňany dostanou rozsahy a přehled přestane mást i u dalších kanálů bez rozsahů.', cena:'+1 až 2 h', dop:true, pozn:'Rozsahy pro kanály Výkon drtiče'}]},
+  {id:'chornice', sekce:'MRI Pro', nadpis:'Chornice: data zatím nechodí',
+   uvod:'Od ústředny v Chornici k nám zatím nepřišel ani jeden pokus o odeslání dat. Příjem u nás funguje, Plaňany posílají stejnou cestou. Chyba je tedy v nastavení ústředny nebo v připojení na místě.',
+   moznosti:[
+     {h:'Zajistíme vzdálený přístup k ústředně', p:'Nastavení zkontrolujeme na dálku, bez cesty na místo.', cena:'do 1 h', dop:true, pozn:'Kontakt na člověka, který přístup zajistí'},
+     {h:'Technik zkontroluje nastavení na místě', p:'Pošleme mu, co přesně zkontrolovat.', cena:'bez hodin navíc', pozn:'Kdy to bude'}]},
+  {id:'tasovice_jakubcovice', sekce:'MRI Pro', nadpis:'Tašovice a Jakubčovice: platí termín leden až únor?',
+   uvod:'20. 11. jsme se bavili o zprovoznění v lednu až únoru.',
+   moznosti:[
+     {h:'Termín platí'},
+     {h:'Posouvá se', p:'Napište do poznámky, kdy to bude.', pozn:'Kdy'}]},
+  {typ:'info', sekce:'MRI Pro', nadpis:'Ostatní provozy a co dál',
+   html:'<ul><li><b>Votice:</b> ústředna posílá data dávkově, se zpožděním až o den. Od 3. 12. odpoledne ale nepřišlo nic. Prosíme, ať se na ni podívá technik.</li>' +
+        '<li><b>Hrubá Voda:</b> hodiny ústředny jdou asi o 18 minut napřed. Srovnat se dají jen na místě.</li>' +
+        '<li><b>Olcnava, Plaňany:</b> data chodí pravidelně.</li></ul>' +
+        '<p><b>Do 18. 12.</b> přehled se záložkami (aktuální stav, souhrny) a nasazení všech novinek na ostrou verzi. <b>Potom</b> kalendář směn podle Vašich odpovědí, posuvník rozsahu u grafu, stránka diagnostiky zařízení a přidávání položek přímo ve stromu.</p>'}
 ];
 
 var OTAZKY = KROKY.filter(function (k) { return k.typ !== 'info'; });
@@ -279,17 +359,22 @@ var NEVIM = 'Nevím, probereme spolu';
 var ZAKLAD = [2, 10];
 function hodiny(cena) {
   if (!cena) return null;
-  if (cena.indexOf('v základu') === 0) return [0, 0];
+  if (cena.indexOf('v základu') === 0 || cena.indexOf('bez hodin') === 0) return [0, 0];
+  var c = function (x) { return parseFloat(x.replace(',', '.')); };
   var m = cena.match(/^\+(\d+(?:,\d+)?)(?: až (\d+(?:,\d+)?))? h/);
-  if (!m) return null;
-  var od = parseFloat(m[1].replace(',', '.'));
-  return [od, m[2] ? parseFloat(m[2].replace(',', '.')) : od];
+  if (m) return [c(m[1]), m[2] ? c(m[2]) : c(m[1])];
+  m = cena.match(/^o (\d+(?:,\d+)?)(?: až (\d+(?:,\d+)?))? h méně/);
+  if (m) return [-(m[2] ? c(m[2]) : c(m[1])), -c(m[1])];
+  m = cena.match(/^do (\d+(?:,\d+)?) h/);
+  if (m) return [0, c(m[1])];
+  return null;
 }
 function cislo(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
-function soucetWebu() {
-  var od = ZAKLAD[0], d = ZAKLAD[1], udrzba = false;
+/* Součet hodin zvolených možností v sekci; vynech(q) = otázky, které se nepočítají. */
+function soucetSekce(s, zaklad, vynech) {
+  var od = zaklad[0], d = zaklad[1], udrzba = false;
   OTAZKY.forEach(function (q) {
-    if (q.sekce !== 'Web') return;
+    if (q.sekce !== s || (vynech && vynech(q))) return;
     var o = stav.odpovedi[q.id] || {};
     q.moznosti.forEach(function (m) {
       if (m.h !== o.volba) return;
@@ -298,15 +383,28 @@ function soucetWebu() {
       if (m.cena && m.cena.indexOf('údržba') !== -1) udrzba = true;
     });
   });
-  return 'Odhad webu: <b>' + cislo(od) + ' až ' + cislo(d) + ' h</b>' + (udrzba ? ' + údržba' : '');
+  return [od, d, udrzba];
+}
+function rozsahHodin(v) { return '<b>' + (v[0] === v[1] ? cislo(v[0]) : cislo(v[0]) + ' až ' + cislo(v[1])) + ' h</b>'; }
+function soucetWebu() {
+  var v = soucetSekce('Web', ZAKLAD);
+  return 'Odhad webu: ' + rozsahHodin(v) + (v[2] ? ' + údržba' : '');
+}
+/* MRI Pro: rámec kalendáře 15 až 25 h platí, dokud ho otázka kal_rozsah neodmítne; pak se otázky kal_* nepočítají. */
+var ZAKLAD_KALENDAR = [15, 25];
+function soucetMriPro() {
+  var o = stav.odpovedi.kal_rozsah || {};
+  var bez = !!o.volba && o.volba.indexOf('Ano') !== 0 && o.volba !== NEVIM;
+  var v = soucetSekce('MRI Pro', bez ? [0, 0] : ZAKLAD_KALENDAR, function (q) { return q.id === 'kal_rozsah' || (bez && q.id.indexOf('kal_') === 0); });
+  return 'Odhad MRI Pro: ' + rozsahHodin(v);
 }
 var posledniOdhad = '';
 function ukazOdhad() {
   var box = el('odhad');
-  var webInfo = KROKY.indexOf(KROKY.filter(function (k) { return k.sekce === 'Web'; })[0]);
-  box.hidden = !(stav.krok < KROKY.length && KROKY[stav.krok].sekce === 'Web');
-  var t = soucetWebu();
-  if (t !== posledniOdhad && posledniOdhad && !box.hidden) { box.classList.remove('zmena'); void box.offsetWidth; box.classList.add('zmena'); }
+  var s = stav.krok < KROKY.length ? KROKY[stav.krok].sekce : '';
+  box.hidden = !(s === 'Web' || s === 'MRI Pro');
+  var t = s === 'MRI Pro' ? soucetMriPro() : soucetWebu();
+  if (t !== posledniOdhad && posledniOdhad && !box.hidden && t.slice(0, 12) === posledniOdhad.slice(0, 12)) { box.classList.remove('zmena'); void box.offsetWidth; box.classList.add('zmena'); }
   posledniOdhad = t;
   box.innerHTML = t;
 }
@@ -423,6 +521,7 @@ function vykresli() {
         h2 += '<div class="radek"><span class="otazka">' + esc(q.nadpis) + '</span><span class="odpoved' + (o.volba ? '' : ' chybi') + '">' + (o.volba ? esc(o.volba) : 'bez odpovědi') + (o.poznamka ? '<br><em>' + esc(o.poznamka) + '</em>' : '') + '</span><button type="button" data-k="' + KROKY.indexOf(q) + '">Změnit</button></div>';
       });
       if (s === 'Web') h2 += '<div class="soucet">' + soucetWebu() + ' (základ 2 až 10 h a vybrané možnosti, fakturováno v rámci MRI Pro)</div>';
+      if (s === 'MRI Pro') h2 += '<div class="soucet">' + soucetMriPro() + ' (rámec kalendáře směn 15 až 25 h a vybrané možnosti)</div>';
       h2 += '</div>';
     });
     if (chybi) h2 += '<p class="uvod">' + (chybi === 1 ? 'Jedna otázka zůstala' : chybi + (chybi < 5 ? ' otázky zůstaly' : ' otázek zůstalo')) + ' bez odpovědi. Odeslat jde i tak, probereme je spolu.</p>';
