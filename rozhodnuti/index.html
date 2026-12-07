@@ -324,6 +324,18 @@ var stav = {id:'', krok:0, odpovedi:{}};
 try { var ul = JSON.parse(localStorage.getItem(KLIC) || 'null'); if (ul && ul.odpovedi) stav = ul; } catch (e) {}
 if (!stav.id) stav.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
+/* Přímý odkaz na část průvodce: ?cast=mri-pro otevře první krok dané sekce. */
+(function () {
+  var m = location.search.match(/[?&]cast=([^&]+)/);
+  if (!m) return;
+  var slug = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-'); };
+  var chci = slug(decodeURIComponent(m[1]));
+  for (var i = 0; i < KROKY.length; i++) {
+    if (slug(KROKY[i].sekce) === chci) { stav.krok = i; ulozLokalne(); break; }
+  }
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+})();
+
 var el = function (id) { return document.getElementById(id); };
 var POCET = KROKY.length + 2; /* kroky, shrnutí, poděkování */
 
