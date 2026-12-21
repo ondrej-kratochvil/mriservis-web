@@ -82,6 +82,7 @@ main{min-height:100%;padding:92px 24px 40px;display:flex;align-items:center;just
 .shrnuti .radek{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:14px;padding:12px 18px;border-top:1px solid var(--linka);align-items:center}
 .shrnuti h2 + .radek{border-top:0}
 .shrnuti .otazka{font-weight:600}
+.moznost .popis:last-child{padding-bottom:18px}
 .shrnuti .odpoved{color:var(--sedy)}
 .shrnuti .chybi{color:#b3261e}
 .shrnuti button{background:none;border:0;color:var(--oranz-tm);font-weight:600}
@@ -236,17 +237,55 @@ var KROKY = [
 
   /* ===== Sekce MRI Pro (podklad Jakub 7. 12. 2026) ===== */
   {typ:'info', sekce:'MRI Pro', nadpis:'Co je v aplikaci MRI Pro nového',
-   html:'<p>Novinky jsou zatím na zkušební verzi aplikace. Na ostrou verzi je nasadíme, až se k nim vyjádříte.</p>' +
-        '<ul><li><b>Stránka Organizace:</b> vlevo strom provozů, zařízení, kanálů a linek, vpravo detail.</li>' +
-        '<li><b>Výrobní linky</b> v menu: stroje podle toku materiálu.</li>' +
+   html:'<p>Všechno níže je hotové na zkušební verzi aplikace a čeká jen na Vaše vyjádření. Na ostrou verzi to nasadíme, jakmile nám řeknete, že můžeme, případně co ještě změnit.</p>' +
+        '<p><b>Nové stránky a funkce</b></p>' +
+        '<ul><li><b>Přehled, záložka Aktuální stav:</b> co na provozech právě jede, stojí nebo nevysílá a od kdy. U linky tlačítko „V čase“ ukáže průběh strojů za posledních 24 hodin.</li>' +
+        '<li><b>Stránka Organizace:</b> vlevo strom provozů, zařízení, kanálů a linek, vpravo detail vybrané položky.</li>' +
+        '<li><b>Výrobní linky:</b> stroje seřazené podle toku materiálu.</li>' +
+        '<li><b>Rozsahy hodnot všech kanálů</b> na jedné stránce, včetně počtu hodnot mimo měřicí rozsah kanálu.</li>' +
+        '<li><b>Chyby ústředen srozumitelně:</b> místo „⚠“ název chyby s vysvětlením podle návodu výrobce.</li>' +
         '<li><b>Připomínky</b> přímo z aplikace, i se snímkem stránky.</li>' +
-        '<li><b>Chyby ústředen</b> srozumitelně, s vysvětlením podle návodu výrobce.</li>' +
-        '<li><b>Nové logo</b> MRI Pro a MRI Servis v aplikaci, e-mailech i PDF.</li></ul>'},
+        '<li><b>Manažer může měnit rozsahy hodnot</b> do budoucna, když mu to správce u provozu povolí.</li>' +
+        '<li><b>Historie přihlášení</b> uživatelů a <b>nové logo</b> MRI Pro a MRI Servis (logo MRI Servis u organizace a v exportech do PDF vyměníme při nasazení).</li></ul>' +
+        '<p><b>Změny a opravy</b></p>' +
+        '<ul><li>Grafy na počítači i telefonu bez překrývání, kanály s hodnotou po 5 minutách jako souvislá čára.</li>' +
+        '<li>Přehled má Zařízení a Kanály v jedné záložce a obnovuje se každou minutu. Úvodní záložku si zvolíte v nastavení účtu.</li>' +
+        '<li>Zařízení vybrané nahoře filtruje i stránky Zařízení, Kanály a Přehled a výběr po obnovení stránky zůstane. Tabulky jsou po 100 řádcích.</li>' +
+        '<li>Bezpečnější přihlášení. E-mail a uživatelské jméno se mění jen přes odkaz zaslaný na dosavadní e-mail.</li>' +
+        '<li>Opravy: změna času v denních souhrnech a týdenním přehledu, smazaná období rozsahů, proudové kanály 4–20 mA, výpadky, více otevřených karet.</li></ul>'},
   {id:'organizace', sekce:'MRI Pro', nadpis:'Stránka Organizace: vyhovuje Vám takhle?',
    uvod:'Vlevo strom provozů, zařízení, kanálů a linek, vpravo detail vybrané položky. Kliknutím na „Zvětšit“ snímek zvětšíte.',
    moznosti:[
      {h:'Ano, takhle vyhovuje', img:'img/mri-pro-organizace.webp', url:'rozhodnuti/img/mri-pro-organizace.webp', cena:'bez hodin navíc'},
      {h:'Chceme něco jinak', p:'Napište do poznámky, co změnit.', pozn:'Co na stránce Organizace změnit'}]},
+  {id:'prehled_stav', sekce:'MRI Pro', nadpis:'Přehled, záložka Aktuální stav: vyhovuje Vám takhle?',
+   uvod:'Na první pohled je vidět, co na provozech právě jede, stojí nebo nevysílá a od kdy. Provozy, odkud nic nechodí, jsou první. Snímek ukazuje pohled Manažer, tedy to, co uvidí lidé z provozů (každý jen své provozy). Správce si nahoře přepne na vlastní pohled, kde má navíc tlačítko „Kanály s problémem“.',
+   moznosti:[
+     {h:'Ano, takhle vyhovuje', img:'img/mri-pro-aktualni-stav.webp', url:'rozhodnuti/img/mri-pro-aktualni-stav.webp'},
+     {h:'Chceme něco jinak', p:'Napište do poznámky, co změnit.', pozn:'Co na záložce Aktuální stav změnit'}]},
+  {id:'linky', sekce:'MRI Pro', nadpis:'Výrobní linky: sedí jejich složení?',
+   uvod:'Založili jsme linky pěti provozů, jsou v nich jen měřené stroje. Některé stroje se rozjíždějí dřív než ten předchozí a aplikace podle toho pozná, že část linky stojí. Náš odhad: Votice CH430 Sekunder o 10 min, Baranová Drtič o 5 min, Olcnava Drtič M101 o 2 min a Drtič M102 o 1 min, Plaňany Drtič M102 o 1 min. Když vše sedí, založíme linky stejně na ostré verzi. Zkušební linky (dvě Linky Chornice a Linka 1) nepřeneseme.',
+   moznosti:[
+     {h:'Ano, linky sedí', img:'img/mri-pro-linky.webp', url:'rozhodnuti/img/mri-pro-linky.webp'},
+     {h:'Chceme něco upravit', p:'Napište do poznámky, kterou linku a co upravit (stroje, pořadí nebo minuty).', pozn:'Kterou linku a co upravit'}]},
+  {id:'rozsahy_kanalu', sekce:'MRI Pro', nadpis:'Rozsahy hodnot všech kanálů: vyhovuje Vám takhle?',
+   uvod:'Jedna tabulka pro všechny provozy: jaké má který kanál rozsahy, kde chybí nebo mají chybu a kolik hodnot bylo mimo limity kanálu. Takové hodnoty aplikace bere jako chybné a nezapočítává je. U novějších ústředen MS6 (Olcnava, Plaňany) se limity nekontrolují, hodnoty mimo ně se započítají a v tabulce se neukážou. Trychtýřem v záhlaví vyberete třeba jen kanály s problémem. Manažer vidí jen své provozy.',
+   moznosti:[
+     {h:'Ano, takhle vyhovuje', img:'img/mri-pro-rozsahy-kanalu.webp', url:'rozhodnuti/img/mri-pro-rozsahy-kanalu.webp'},
+     {h:'Chceme něco jinak', p:'Napište do poznámky, co změnit.', pozn:'Co na stránce Rozsahy kanálů změnit'}]},
+  {id:'rozsahy_kdo', sekce:'MRI Pro', nadpis:'Kdo na provozu nastavuje rozsahy hodnot?',
+   uvod:'Rozsahy určují, co je u stroje chod naprázdno, optimální zatížení nebo přetížení. Podle odpovědi nastavíme, jestli si je vedoucí provozu smí měnit sám. Potřebuje k tomu účet manažera, se kterým si u svého provozu upraví i směny a barvy úrovní.',
+   moznosti:[
+     {h:'Technici s vedoucím provozu', p:'Poprvé je nastaví technici MRI Servisu spolu s vedoucím. Vedoucí je pak smí sám měnit do budoucna, změny v minulosti dělá dál jen správce.'},
+     {h:'Jen technici MRI Servisu', p:'Vedoucí provozu rozsahy neupravuje, zůstane to jako dosud.'},
+     {h:'Jinak', p:'Napište do poznámky, kdo a jak rozsahy nastavuje, případně u kterých provozů je smí vedoucí měnit sám.', pozn:'Kdo a jak rozsahy nastavuje'}]},
+  {id:'nasazeni', sekce:'MRI Pro', nadpis:'Můžeme novinky nasadit na ostrou verzi?',
+   uvod:'Na ostré verzi zatím zůstává to, co znáte. Po nasazení se uživatelům při dalším otevření aplikace samo ukáže okno Přehled změn. Kdo dostává týdenní přehled e-mailem, najde ho i tam.',
+   moznosti:[
+     {h:'Ano, nasaďte vše'},
+     {h:'Ano, ale nejdřív něco změňte', p:'Napište do poznámky, co změnit.', pozn:'Co změnit před nasazením'},
+     {h:'Nemáme čas na kontrolu, nasaďte bez nás', p:'Novinky nasadíme a Vaše připomínky vyřešíme potom.'},
+     {h:'Zatím nenasazujte', p:'Napište do poznámky, do kdy počkat.', pozn:'Do kdy počkat'}]},
 
   {typ:'info', sekce:'MRI Pro', nadpis:'Kalendář směn a událostí',
    html:'<p>Kalendář ukáže, kdy se na provozu pracuje a kdy ne: směny, přestávky, odstávky, poruchy a dovolené. Souhrny a přehledy se pak budou počítat jen z pracovní doby a bude vidět, kolik času stroje stály a proč.</p>' +
@@ -312,7 +351,7 @@ var KROKY = [
    html:'<ul><li><b>Votice:</b> ústředna posílá data dávkově, se zpožděním až o den. Od 3. 12. odpoledne ale nepřišlo nic. Prosíme, ať se na ni podívá technik.</li>' +
         '<li><b>Hrubá Voda:</b> hodiny ústředny jdou asi o 18 minut napřed. Srovnat se dají jen na místě.</li>' +
         '<li><b>Olcnava, Plaňany:</b> data chodí pravidelně.</li></ul>' +
-        '<p><b>Teď</b> čekáme na Vaše vyjádření k novinkám, potom je nasadíme na ostrou verzi. <b>Dál chystáme</b> přehled se záložkami (aktuální stav, souhrny), kalendář směn podle Vašich odpovědí, posuvník rozsahu u grafu, stránku diagnostiky zařízení a přidávání položek přímo ve stromu.</p>'}
+        '<p><b>Teď</b> čekáme na Vaše vyjádření k novinkám, potom je nasadíme na ostrou verzi. <b>Dál chystáme</b> v Přehledu záložku se souhrny, kalendář směn podle Vašich odpovědí, posuvník rozsahu u grafu, stránku diagnostiky zařízení a přidávání položek přímo ve stromu.</p>'}
 ];
 
 var OTAZKY = KROKY.filter(function (k) { return k.typ !== 'info'; });
