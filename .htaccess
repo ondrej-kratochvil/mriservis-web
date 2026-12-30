@@ -3,6 +3,10 @@ DirectoryIndex index.php
 ErrorDocument 404 /404.php
 AddDefaultCharset UTF-8
 
+<IfModule mod_autoindex.c>
+Options -Indexes
+</IfModule>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
@@ -31,9 +35,9 @@ RewriteRule ^about\.html$ /#firma [L,R=301,NE]
 RewriteRule ^kontakt\.html$ /#kontakt [L,R=301,NE]
 
 # Interní soubory nejsou veřejné
-RewriteRule ^(inc|\.github)/ - [F,L]
+RewriteRule ^(inc|tests|skripty|\.github|\.git)(/|$) - [F,L]
 RewriteRule ^varianta/spolecne\.php$ - [F,L]
-RewriteRule ^(build\.php|router\.php|README\.md)$ - [F,L]
+RewriteRule ^(build\.php|router\.php|README\.md|STAV\.md|\.gitignore)$ - [F,L]
 </IfModule>
 
 <IfModule mod_deflate.c>
