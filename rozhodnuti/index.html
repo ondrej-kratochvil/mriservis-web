@@ -368,7 +368,8 @@ if (!stav.id) stav.id = Date.now().toString(36) + Math.random().toString(36).sli
   var m = location.search.match(/[?&]cast=([^&]+)/);
   if (!m) return;
   var slug = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-'); };
-  var chci = slug(decodeURIComponent(m[1]));
+  var chci;
+  try { chci = slug(decodeURIComponent(m[1])); } catch (e) { return; }
   for (var i = 0; i < KROKY.length; i++) {
     if (slug(KROKY[i].sekce) === chci) { stav.krok = i; ulozLokalne(); break; }
   }
