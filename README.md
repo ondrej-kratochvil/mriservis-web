@@ -54,7 +54,7 @@ Styly v `assets/css/varianta-c.css`. Vždy noindex.
 **GitHub Pages (náhled):** po každém pushi do `main` workflow `.github/workflows/pages.yml` spustí
 `build.php` a nasadí statické HTML. V nastavení repa musí být Settings > Pages > Source: **GitHub Actions**.
 
-**Hosting s PHP (mriservis.cz):** nahrát vše kromě `_site/`, `.github/`, `build.php` a `router.php`.
+**Hosting s PHP (mriservis.cz):** nahrát vše kromě `_site/`, `.github/`, `tests/`, `skripty/`, `STAV.md`, `build.php` a `router.php`.
 Stránky běží přímo, adresy řeší `.htaccess`. Výchozí adresa webu je `PRODUKCNI_URL` v `inc/config.php`.
 
 ## Před spuštěním na mriservis.cz
@@ -65,6 +65,8 @@ Stránky běží přímo, adresy řeší `.htaccess`. Výchozí adresa webu je `
 - Doplnit podklady, které jsou zatím z webu vyjmuté (reference, fotky realizací, snímky MRI Pro, cena); vedené jako úkoly v Tasks.
 
 ## Kontrola kvality
+
+`python tests/kontrola.py` (v GitHub Actions běží u každého pull requestu na PHP 8.2 a 8.4).
 
 - HTML a CSS bez chyb ve validátoru Nu (W3C).
 - Lighthouse (mobil): výkon 96 až 99, přístupnost 100, osvědčené postupy 100. SEO je nižší jen kvůli záměrnému noindex v náhledu.
